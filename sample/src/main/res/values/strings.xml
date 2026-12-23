@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">UI Kit</string>
+
+    <!-- Header -->
+    <string name="header_title">Liquid Glass</string>
+    <string name="header_subtitle">Component showcase · v0.1.0</string>
+    <string name="cd_to_dark">Switch to dark theme</string>
+    <string name="cd_to_light">Switch to light theme</string>
+
+    <!-- Intro -->
+    <string name="intro_overline">liquid-glass-ui</string>
+    <string name="intro_title">A liquid-glass UI kit for Android</string>
+    <string name="intro_body">Every component in the SDK on one page, in seven groups, plus the glass engine they share. Scroll to see the header and bottom bar frost what passes under them. Tap a name below to jump to it, and switch light and dark from the top bar.</string>
+    <string name="bg_overline">Background</string>
+    <string name="bg_city">City</string>
+    <string name="bg_night">Night</string>
+    <string name="bg_mountains">Mountains</string>
+    <string name="bg_coast">Coast</string>
+    <string name="bg_trees">Trees</string>
+    <string name="bg_aurora">Aurora</string>
+    <string name="bg_stripes">Stripes</string>
+    <string name="cd_backdrop">Background: %1$s</string>
+    <string name="status_blur_live">Live blur · API %1$d</string>
+    <string name="status_blur_fallback">Backdrop blur · API %1$d</string>
+    <string name="status_blur_simulated">Android 11 look · API %1$d</string>
+    <string name="blur_overline">Older Android</string>
+    <string name="blur_simulate">Show the Android 11 look</string>
+    <string name="blur_native_fallback">Android 11 look (live blur needs Android 12)</string>
+    <string name="status_light">Light theme</string>
+    <string name="status_dark">Dark theme</string>
+    <string name="index_overline">On this page · tap to jump</string>
+    <string name="cd_jump">Jump to %1$s</string>
+
+    <!-- 01 Surfaces -->
+    <string name="sec_surfaces_overline">08 · Liquid glass extras</string>
+    <string name="sec_surfaces_title">The glass engine underneath</string>
+    <string name="sec_surfaces_body">Panes, bars and cards share one blurred capture of the window, so ten surfaces cost the same as one. These are the pieces the kit above is built on, plus controls made for camera screens.</string>
+
+    <string name="api_glass_card">GlassCard</string>
+    <string name="demo_glass_card">A non-clickable readout card. Radius, tint and rim come from the theme tokens. These are the engine\'s real numbers.</string>
+    <string name="stat_scale_value">1/8</string>
+    <string name="stat_scale_label">capture scale</string>
+    <string name="stat_blur_value">64 px</string>
+    <string name="stat_blur_label">blur on screen</string>
+    <string name="stat_rate_value">15 Hz</string>
+    <string name="stat_rate_label">video backdrop cap</string>
+
+    <string name="api_glass_blur_view">GlassBlurView</string>
+    <string name="demo_glass_blur_view">A ConstraintLayout made of glass. Its children stay sharp because they are left out of the capture. This one overrides app:glassTint and app:glassCornerRadius.</string>
+    <string name="panel_title">Backup finished</string>
+    <string name="panel_time">now</string>
+    <string name="panel_body">1,284 photos synced from this phone. The text sits on the glass, not behind it.</string>
+    <string name="panel_undo">Undo</string>
+    <string name="panel_open">Open</string>
+    <string name="panel_undone">Backup undone</string>
+    <string name="panel_opened">Opening backup</string>
+
+    <string name="api_glass_bar">GlassBar</string>
+    <string name="demo_glass_bar">The row version: a LinearLayout made of glass, for bars that are laid out as a row.</string>
+    <string name="cd_previous">Previous track</string>
+    <string name="cd_next">Next track</string>
+    <string name="cd_play">Play</string>
+    <string name="cd_pause">Pause</string>
+
+    <string name="api_glass_drawable">GlassDrawable</string>
+    <string name="demo_glass_drawable">A drawable, not a view. It draws a pre-blurred tile at the window\'s origin, so the pane needs no capture and no readback.</string>
+    <string name="tile_title">Static tile glass</string>
+    <string name="tile_body">Use it where the backdrop is one fixed pattern. GlassDrawable.attach keeps the tile lined up as the view moves.</string>
+    <string name="tile_pill">stadium = true</string>
+
+    <!-- 02 Controls -->
+
+    <string name="api_glass_icon_button">GlassIconButton</string>
+    <string name="demo_glass_icon_button">A round icon button on glass. It is a circle by default; app:glassCornerRadius makes the top-right one a rounded square. Try flash, flip and grid.</string>
+    <string name="cd_scene">Sample camera scene</string>
+    <string name="cd_flash_on">Flash on</string>
+    <string name="cd_flash_off">Flash off</string>
+    <string name="cd_flip">Flip between dusk and night</string>
+    <string name="cd_grid_on">Hide grid</string>
+    <string name="cd_grid_off">Show grid</string>
+    <string name="cd_record_stop">Stop recording</string>
+    <string name="cd_record_start">Start recording</string>
+    <string name="rec_time">REC %1$02d:%2$02d</string>
+
+    <string name="api_stroked_text_view">StrokedTextView</string>
+    <string name="demo_stroked_text_view">White text over a bright frame disappears. An outline keeps it readable without putting a panel behind it.</string>
+    <string name="stroke_sample">Front gate</string>
+    <string name="stroke_plain_label">TextView</string>
+    <string name="stroke_outlined_label">StrokedTextView · 3dp</string>
+
+    <!-- 03 Navigation -->
+
+    <string name="api_lens_tabs">Tab Layout · LensTabLayout + LensTabs.dress()</string>
+    <string name="demo_lens_tabs">A TabLayout in the bar\'s capsule, with the bar\'s lens. Drag along the strip: the lens follows your finger and ticks at each tab.</string>
+    <string name="tabs_selected">Selected: %1$s</string>
+    <string name="tab_all">All</string>
+    <string name="tab_surfaces">Surfaces</string>
+    <string name="tab_controls">Controls</string>
+    <string name="tab_navigation">Navigation</string>
+    <string name="tab_tokens">Tokens</string>
+    <string name="tab_motion">Motion</string>
+    <string name="tab_accessibility">Accessibility</string>
+
+    <string name="api_lens_glass_bar">Bottom Navigation · LensGlassBar + ScrollHideBottomNav</string>
+    <string name="demo_lens_glass_bar">A bar you lay out yourself, with your own ids, click listeners and an avatar, wearing the same lens. Scroll inside the frame: ScrollHideBottomNav slides the bar away and back.</string>
+    <string name="accent_label">Lens glow · LensGlassBar.accentColor</string>
+    <string name="accent_brand">Brand</string>
+    <string name="accent_violet">Violet</string>
+    <string name="accent_emerald">Emerald</string>
+    <string name="accent_amber">Amber</string>
+    <string name="cd_accent">Lens glow colour: %1$s</string>
+
+    <string name="mini_home">Home</string>
+    <string name="mini_search">Search</string>
+    <string name="mini_inbox">Inbox</string>
+    <string name="mini_profile">Profile</string>
+    <string name="mini_avatar">LG</string>
+    <string name="mini_heading_hint">Scroll down to hide the bar, up to bring it back</string>
+
+    <string name="api_lens_bottom_nav">Bottom Navigation · LensBottomNav + BottomNav + NavHideBehavior</string>
+    <string name="demo_lens_bottom_nav">The capsule floating at the bottom of this screen. It is a Material BottomNavigationView with the lens, wired by four BottomNav helpers.</string>
+    <string name="helper_glass">BottomNav.glass()</string>
+    <string name="helper_glass_body">Stadium glass pane that reads the page scrolling under it (API 31+).</string>
+    <string name="helper_shape">BottomNav.shape()</string>
+    <string name="helper_shape_body">Fits the capsule to its items, centres it, sizes labels to fit and moves the gesture inset into a margin.</string>
+    <string name="helper_inset">BottomNav.inset()</string>
+    <string name="helper_inset_body">Reserves room under the page so the last card clears the bar.</string>
+    <string name="helper_hide">BottomNav.hideOnScroll()</string>
+    <string name="helper_hide_body">NavHideBehavior hides the bar on scroll, but only on pages long enough to need it.</string>
+    <string name="show_bar">Bring the bar back · BottomNav.show()</string>
+
+    <!-- 04 Tokens -->
+
+    <string name="api_tokens">Colors · GlassTokens theme attributes</string>
+    <string name="demo_tokens">Read live from the current theme through GlassTokens. Switch light and dark and the values change.</string>
+    <string name="tokens_colours">Colours</string>
+    <string name="tokens_dimensions">Dimensions</string>
+    <string name="token_dp">%1$s dp</string>
+
+    <string name="api_on_light">GlassTokens.onLight()</string>
+    <string name="demo_on_light">Lowers a brand colour\'s brightness so it reads on a light surface. The hue stays the same and the contrast goes up.</string>
+    <string name="on_light_before">Brand as given</string>
+    <string name="on_light_after">After onLight()</string>
+    <string name="on_light_sample">Aa</string>
+    <string name="on_light_ratio">%1$.1f:1 on white</string>
+
+    <string name="theme_button_to_dark">Switch to dark theme</string>
+    <string name="theme_button_to_light">Switch to light theme</string>
+    <string name="footer">liquid-glass-ui 0.1.0 · minSdk 26 · XML Views</string>
+
+    <!-- Bottom navigation -->
+</resources>

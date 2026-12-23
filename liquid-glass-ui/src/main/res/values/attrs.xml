@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The public theming API of liquid-glass-ui.
+
+  Every component in this library reads its colours from these attributes and never from a
+  hard-coded value, so a host app brands the whole set by overriding them in one theme instead of
+  editing component code. Defaults live in `themes.xml` (and `values-night/colors.xml`), which
+  means an app that sets nothing still gets a usable, contrast-checked result.
+-->
+<resources>
+
+    <!-- The translucent fill of a glass surface. Alpha is part of the value: the blur behind it
+         only reads as glass if some of the background survives. -->
+    <attr name="lgColorGlassSurface" format="color" />
+
+    <!-- Hairline edge that separates glass from whatever sits behind it. Without it a glass panel
+         over a busy photo loses its boundary entirely. -->
+    <attr name="lgColorGlassStroke" format="color" />
+
+    <!-- Optional sheen along the top edge. Set to transparent to switch it off. -->
+    <attr name="lgColorGlassHighlight" format="color" />
+
+    <!-- Default style for GlassChip. The library's sets Material's chip surface to transparent:
+         Material paints an opaque surface colour under every chip, which turned glass chips into
+         solid pills. -->
+    <attr name="lgChipStyle" format="reference" />
+
+    <!-- Primary text and icons on a glass surface. Must clear 4.5:1 against lgColorGlassSurface
+         composited over the darkest background the app allows behind it. -->
+    <attr name="lgColorOnGlass" format="color" />
+
+    <!-- Secondary text on glass. Must clear 3:1; never use it for the only copy on screen. -->
+    <attr name="lgColorOnGlassMuted" format="color" />
+
+    <!-- The host app's brand colour: selected nav item, active tab indicator, accents. This is the
+         one token an app almost always overrides. -->
+    <attr name="lgColorAccent" format="color" />
+
+    <!-- Ink on a solid lgColorAccent fill, for the parts drawn from a theme rather than measured
+         at runtime (the date and time pickers' selected day and buttons). Set it with the accent:
+         white on a deep accent, near-black on a light one. -->
+    <attr name="lgColorOnAccent" format="color" />
+
+    <!-- Scrim behind a modal or loading state. Material and HIG both put a usable scrim at 40-60%
+         black; below that the background competes with the foreground. -->
+    <attr name="lgColorScrim" format="color" />
+
+    <!-- Scrim for a state that must fully hide what is behind it (a blocking error, say). -->
+    <attr name="lgColorScrimOpaque" format="color" />
+
+    <!-- Corner radius shared by bars, cards and buttons so the set reads as one family. -->
+    <attr name="lgCornerRadius" format="dimension" />
+
+    <!-- Blur strength behind glass surfaces. Honoured on API 31+; below that the library falls
+         back to a software box blur (see GlassBlur). -->
+    <attr name="lgBlurRadius" format="dimension" />
+
+    <attr name="lgGlassStrokeWidth" format="dimension" />
+
+    <!--
+      Per-view XML attributes. These differ from the theme tokens above: a token is the app-wide
+      default, these are the per-instance overrides a layout sets on one view.
+    -->
+    <declare-styleable name="GlassBlurView">
+        <!-- Clip radius of the pane, so the blur takes the panel's shape. -->
+        <attr name="glassCornerRadius" format="dimension" />
+        <!-- The top two corners when they differ: a bar that meets the top of the screen rounds
+             only its bottom edge. -->
+        <attr name="glassCornerRadiusTop" format="dimension" />
+        <!-- Painted over the blur; without it a blur reads as a smudge, not a surface. -->
+        <attr name="glassTint" format="color" />
+        <!-- Edge, stroke and sheen, drawn over the frost and under the pane's own content. Not a
+             background: a background is drawn before dispatchDraw, so the blur would cover it. -->
+        <attr name="glassEdge" format="reference" />
+        <!-- How far the pane floats over the page: a soft platform shadow under it, only while its
+             opaque blurred backdrop is down. 0 (the default) is no shadow. -->
+        <attr name="glassElevation" format="dimension" />
+    </declare-styleable>
+
+    <declare-styleable name="StrokedTextView">
+        <!-- Outline drawn under the text. 0 (the default) means no outline. -->
+        <attr name="textStrokeWidth" format="dimension" />
+        <attr name="textStrokeColor" format="color" />
+    </declare-styleable>
+
+    <!--
+      Kit components (com.styleuikit.liquidglass.kit). Attributes shared by several components are
+      declared once here and referenced by name in each styleable below.
+    -->
+    <attr name="lgTitle" format="string" />
+    <attr name="lgSubtitle" format="string" />
+    <attr name="lgLeadingIcon" format="reference" />
+    <attr name="lgTrailingText" format="string" />
+    <attr name="lgGap" format="dimension" />
+
+    <!-- Status colours. Each must carry readable text: the kit picks white or near-black ink on
+         top of them by contrast, so a host can swap them without re-checking every component. -->
+    <attr name="lgColorError" format="color" />
+    <attr name="lgColorSuccess" format="color" />
+    <attr name="lgColorWarning" format="color" />
+
+    <declare-styleable name="GlassTextView">
+        <!-- Type role from the kit's scale: size, weight and line height in one choice. -->
+        <attr name="lgTextRole" format="enum">
+            <enum name="display" value="0" />
+            <enum name="headline" value="1" />
+            <enum name="title" value="2" />
+            <enum name="body" value="3" />
+            <enum name="label" value="4" />
+            <enum name="caption" value="5" />
+        </attr>
+        <!-- Secondary ink (lgColorOnGlassMuted) instead of primary. -->
+        <attr name="lgMuted" format="boolean" />
+        <!-- Read only to see whether the layout chose its own size or colour. -->
+        <attr name="android:textSize" />
+        <attr name="android:textColor" />
+    </declare-styleable>
+
+    <declare-styleable name="GlassButton">
+        <attr name="lgVariant" format="enum">
+            <enum name="primary" value="0" />
+            <enum name="glass" value="1" />
+            <enum name="outline" value="2" />
+            <enum name="text" value="3" />
+            <enum name="danger" value="4" />
+        </attr>
+    </declare-styleable>
+
+    <declare-styleable name="GlassTextField">
+        <attr name="lgLabel" format="string" />
+        <attr name="lgHelperText" format="string" />
+        <attr name="android:hint" />
+        <attr name="android:inputType" />
+        <attr name="android:imeOptions" />
+    </declare-styleable>
+
+    <declare-styleable name="GlassToolbar">
+        <attr name="lgTitle" />
+        <attr name="lgSubtitle" />
+        <attr name="lgLeadingIcon" />
+    </declare-styleable>
+
+    <declare-styleable name="GlassIcon">
+        <attr name="lgIconSize" format="enum">
+            <enum name="small" value="0" />
+            <enum name="medium" value="1" />
+            <enum name="large" value="2" />
+        </attr>
+        <attr name="lgIconTone" format="enum">
+            <enum name="onGlass" value="0" />
+            <enum name="muted" value="1" />
+            <enum name="accent" value="2" />
+        </attr>
+    </declare-styleable>
+
+    <declare-styleable name="GlassDivider">
+        <!-- Gap left at the start of a horizontal divider, e.g. to line up with list text. -->
+        <attr name="lgDividerInset" format="dimension" />
+    </declare-styleable>
+
+    <declare-styleable name="GlassImageView">
+        <attr name="lgCircle" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="GlassStack">
+        <attr name="lgGap" />
+    </declare-styleable>
+
+    <declare-styleable name="GlassGrid">
+        <attr name="lgColumns" format="integer" />
+        <attr name="lgGap" />
+    </declare-styleable>
+
+    <declare-styleable name="GlassListItem">
+        <attr name="lgTitle" />
+        <attr name="lgSubtitle" />
+        <attr name="lgLeadingIcon" />
+        <attr name="lgTrailingText" />
+        <attr name="lgShowChevron" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="GlassGridItem">
+        <attr name="lgTitle" />
+        <attr name="lgSubtitle" />
+        <attr name="lgLeadingIcon" />
+    </declare-styleable>
+
+    <declare-styleable name="GlassEmptyState">
+        <attr name="lgTitle" />
+        <attr name="lgSubtitle" />
+        <attr name="lgLeadingIcon" />
+        <attr name="lgActionText" format="string" />
+    </declare-styleable>
+
+    <declare-styleable name="GlassFab">
+        <!-- normal: 56dp. mini: 48dp, still a full touch target. -->
+        <attr name="lgFabSize" format="enum">
+            <enum name="normal" value="0" />
+            <enum name="mini" value="1" />
+        </attr>
+    </declare-styleable>
+
+    <declare-styleable name="GlassFabMenu">
+        <!-- The main button's icon; it turns 45 degrees while the menu is open (plus to cross). -->
+        <attr name="lgFabIcon" format="reference" />
+    </declare-styleable>
+
+    <declare-styleable name="GlassBadge">
+        <attr name="lgBadgeTone" format="enum">
+            <enum name="accent" value="0" />
+            <enum name="error" value="1" />
+            <enum name="success" value="2" />
+            <enum name="neutral" value="3" />
+        </attr>
+        <!-- 0 draws a dot; above 99 reads "99+". Leave unset to show android:text instead. -->
+        <attr name="lgBadgeCount" format="integer" />
+    </declare-styleable>
+
+</resources>

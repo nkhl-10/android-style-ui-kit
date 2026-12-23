@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Page and clay surface: a soft lavender white. -->
+    <color name="clay_background">#EEF0FA</color>
+    <color name="clay_surface">#F8F9FF</color>
+    <!-- Inner highlight (up-left), inner shade (down-right) and the drop shadow below. -->
+    <color name="clay_highlight">#FFFFFFFF</color>
+    <color name="clay_shade">#33707AB8</color>
+    <color name="clay_drop">#4D5A64A8</color>
+    <!-- 13.4:1 and 6.3:1 on the page. -->
+    <color name="clay_ink">#1E2440</color>
+    <color name="clay_muted">#4F5675</color>
+    <!-- White text on it: 5.0:1. -->
+    <color name="clay_accent">#3563F0</color>
+    <color name="clay_track">#DDE1F2</color>
+    <!-- White text on it: 4.5:1. -->
+    <color name="clay_danger">#D93A49</color>
+
+    <!-- Pastel fills, each with the ink of its own hue that reads on it (all over 4.9:1). -->
+    <color name="clay_blue">#DCE6FF</color>
+    <color name="clay_blue_ink">#1F4FC9</color>
+    <color name="clay_orange">#FFE3CC</color>
+    <color name="clay_orange_ink">#A3460B</color>
+    <color name="clay_purple">#EADFFF</color>
+    <color name="clay_purple_ink">#6B35C9</color>
+    <color name="clay_mint">#D5F5E8</color>
+    <color name="clay_mint_ink">#146C48</color>
+    <color name="clay_pink">#FFDDE8</color>
+    <color name="clay_pink_ink">#B0234F</color>
+    <color name="clay_yellow">#FFF1C2</color>
+    <color name="clay_yellow_ink">#8A5A00</color>
+</resources>

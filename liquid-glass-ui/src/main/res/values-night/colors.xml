@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Dark-theme defaults, first tuned for a camera-preview UI.
+  Deliberately desaturated navy rather than pure black: a pure-black glass panel over a dark
+  camera preview has no edge at all.
+-->
+<resources>
+    <color name="lg_glass_surface">#800F1625</color>
+    <color name="lg_glass_stroke">#26FFFFFF</color>
+    <color name="lg_glass_highlight">#73FFFFFF</color>
+    <color name="lg_on_glass">#F8FAFC</color>
+    <color name="lg_on_glass_muted">#B3FFFFFF</color>
+    <color name="lg_accent">#2563EB</color>
+    <color name="lg_scrim">#B30B1220</color>
+    <color name="lg_scrim_opaque">#FA0B1220</color>
+    <color name="lg_error">#F87171</color>
+    <color name="lg_success">#4ADE80</color>
+    <color name="lg_warning">#FBBF24</color>
+    <color name="lg_picker_surface">#111827</color>
+    <color name="lg_picker_field">#1F2937</color>
+</resources>

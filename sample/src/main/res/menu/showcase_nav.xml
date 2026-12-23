@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Five destinations, one per group of the page (Material's limit for a bottom bar). Selecting one
+     scrolls to it; scrolling lights the group being read. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_basics"
+        android:icon="@drawable/lg_ic_edit"
+        android:title="@string/nav_basics" />
+    <item
+        android:id="@+id/nav_layout"
+        android:icon="@drawable/lg_ic_grid"
+        android:title="@string/nav_layout" />
+    <item
+        android:id="@+id/nav_feedback"
+        android:icon="@drawable/lg_ic_bell"
+        android:title="@string/nav_feedback" />
+    <item
+        android:id="@+id/nav_data"
+        android:icon="@drawable/lg_ic_inbox"
+        android:title="@string/nav_data" />
+    <item
+        android:id="@+id/nav_theme"
+        android:icon="@drawable/lg_ic_droplet"
+        android:title="@string/nav_theme" />
+</menu>

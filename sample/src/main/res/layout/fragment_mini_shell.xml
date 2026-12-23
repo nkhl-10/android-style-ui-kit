@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A small app shell inside the page: a content host plus a bar the app laid out itself.
+
+  The bar is a LensGlassBar - each direct child is a destination with its own click listener,
+  which is the point of it: an avatar, custom ids, existing wiring, and the lens on top.
+  ScrollHideBottomNav slides it away while the feed in mini_host is scrolled down.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/mini_frame"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_mini_frame">
+
+    <FrameLayout
+        android:id="@+id/mini_host"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <com.styleuikit.liquidglass.nav.LensGlassBar
+        android:id="@+id/mini_bar"
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:layout_gravity="bottom"
+        android:layout_margin="10dp"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        app:glassCornerRadius="34dp">
+
+        <LinearLayout
+            android:id="@+id/mini_tab_home"
+            style="@style/Showcase.MiniTab"
+            android:contentDescription="@string/mini_home">
+
+            <ImageView
+                style="@style/Showcase.MiniTabIcon"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_home" />
+
+            <TextView
+                style="@style/Showcase.MiniTabLabel"
+                android:text="@string/mini_home" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/mini_tab_search"
+            style="@style/Showcase.MiniTab"
+            android:contentDescription="@string/mini_search">
+
+            <ImageView
+                style="@style/Showcase.MiniTabIcon"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_search" />
+
+            <TextView
+                style="@style/Showcase.MiniTabLabel"
+                android:text="@string/mini_search" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/mini_tab_inbox"
+            style="@style/Showcase.MiniTab"
+            android:contentDescription="@string/mini_inbox">
+
+            <ImageView
+                style="@style/Showcase.MiniTabIcon"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_bell" />
+
+            <TextView
+                style="@style/Showcase.MiniTabLabel"
+                android:text="@string/mini_inbox" />
+        </LinearLayout>
+
+        <!-- Something a Material menu item cannot draw: an avatar in place of an icon. -->
+        <LinearLayout
+            android:id="@+id/mini_tab_profile"
+            style="@style/Showcase.MiniTab"
+            android:contentDescription="@string/mini_profile">
+
+            <TextView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:background="@drawable/bg_avatar"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:text="@string/mini_avatar"
+                android:textColor="#FFFFFFFF"
+                android:textSize="10sp" />
+
+            <TextView
+                style="@style/Showcase.MiniTabLabel"
+                android:text="@string/mini_profile" />
+        </LinearLayout>
+    </com.styleuikit.liquidglass.nav.LensGlassBar>
+</FrameLayout>

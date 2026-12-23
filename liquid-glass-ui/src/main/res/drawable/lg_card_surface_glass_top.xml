@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The top bar, in the card material. Same transparent fill and same hairline as
+     card_surface_glass, and the same radius - only the two top corners are square, because the
+     bar is anchored to the top of the window and a curve there would cut into the status area.
+     The bar and the first card below it now meet on one curve. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@android:color/transparent" />
+    <stroke android:width="1dp" android:color="@color/lg_glass_stroke" />
+    <corners
+        android:topLeftRadius="0dp"
+        android:topRightRadius="0dp"
+        android:bottomLeftRadius="@dimen/lg_corner_radius"
+        android:bottomRightRadius="@dimen/lg_corner_radius" />
+</shape>

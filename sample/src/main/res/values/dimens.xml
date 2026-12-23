@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 4/8dp rhythm, in step with the library's lg_space_* tokens. -->
+    <dimen name="page_gutter">16dp</dimen>
+    <dimen name="page_gutter_negative">-16dp</dimen>
+    <dimen name="section_gap">40dp</dimen>
+    <dimen name="block_gap">24dp</dimen>
+    <dimen name="demo_gap">12dp</dimen>
+    <dimen name="stat_gap">12dp</dimen>
+    <dimen name="icon_button">52dp</dimen>
+    <dimen name="icon_button_padding">14dp</dimen>
+</resources>

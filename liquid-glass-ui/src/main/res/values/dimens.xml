@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 4/8dp rhythm. Components use these rather than loose numbers so spacing stays in step. -->
+    <dimen name="lg_space_xs">4dp</dimen>
+    <dimen name="lg_space_sm">8dp</dimen>
+    <dimen name="lg_space_md">16dp</dimen>
+    <dimen name="lg_space_lg">24dp</dimen>
+    <dimen name="lg_space_xl">32dp</dimen>
+
+    <!-- Android's minimum touch target. Icon-only controls in this library expand their hit area
+         to this even when the glyph itself is smaller. -->
+    <dimen name="lg_touch_min">48dp</dimen>
+
+    <dimen name="lg_corner_radius">20dp</dimen>
+    <dimen name="lg_corner_radius_sm">12dp</dimen>
+    <dimen name="lg_corner_radius_xs">8dp</dimen>
+    <dimen name="lg_corner_radius_lg">28dp</dimen>
+    <dimen name="lg_blur_radius">24dp</dimen>
+    <dimen name="lg_glass_stroke_width">1dp</dimen>
+
+    <dimen name="lg_icon_sm">20dp</dimen>
+    <dimen name="lg_icon_md">24dp</dimen>
+    <dimen name="lg_icon_lg">32dp</dimen>
+
+    <dimen name="lg_bottom_nav_height">64dp</dimen>
+    <dimen name="lg_top_bar_height">56dp</dimen>
+    <dimen name="lg_bottom_nav_radius">28dp</dimen>
+</resources>

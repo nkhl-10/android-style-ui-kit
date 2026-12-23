@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Flat tokens. An app sets any of them in its theme to rebrand every flat component; unset ones
+      fall back to the flat_* colours (light in values, dark in values-night).
+    -->
+    <attr name="flatColorPrimary" format="color" />
+    <attr name="flatColorOnPrimary" format="color" />
+    <!-- The primary as text or a line on a surface: darker in light, lighter in dark, for 4.5:1. -->
+    <attr name="flatColorPrimaryInk" format="color" />
+    <attr name="flatColorBackground" format="color" />
+    <attr name="flatColorSurface" format="color" />
+    <attr name="flatColorSurfaceVariant" format="color" />
+    <attr name="flatColorInk" format="color" />
+    <attr name="flatColorMuted" format="color" />
+    <attr name="flatColorDivider" format="color" />
+    <attr name="flatColorDanger" format="color" />
+
+    <!-- A per-view colour: a button, icon button, chip or list icon in green, orange... -->
+    <attr name="flatColor" format="color" />
+
+    <declare-styleable name="FlatButton">
+        <attr name="flatVariant" format="enum">
+            <enum name="filled" value="0" />
+            <enum name="outline" value="1" />
+            <enum name="text" value="2" />
+        </attr>
+        <attr name="flatColor" />
+    </declare-styleable>
+
+    <declare-styleable name="FlatIconButton">
+        <attr name="flatIcon" format="reference" />
+        <attr name="flatColor" />
+        <!-- plain: no fill, icon in ink. For bars. -->
+        <attr name="flatPlain" format="boolean" />
+        <!-- An ImageView ignores android:enabled, so the button reads it. -->
+        <attr name="android:enabled" />
+    </declare-styleable>
+
+    <declare-styleable name="FlatFab">
+        <attr name="flatIcon" />
+        <attr name="flatColor" />
+    </declare-styleable>
+
+    <declare-styleable name="FlatCard">
+        <attr name="flatOutlined" format="boolean" />
+        <attr name="flatColor" />
+    </declare-styleable>
+
+    <declare-styleable name="FlatListItem">
+        <attr name="flatTitle" format="string" />
+        <attr name="flatSubtitle" format="string" />
+        <attr name="flatIcon" />
+        <attr name="flatColor" />
+        <attr name="flatShowChevron" format="boolean" />
+        <attr name="flatShowDivider" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="FlatToolbar">
+        <!-- primary: a solid brand bar. surface: the page colour with a divider. -->
+        <attr name="flatOnPrimary" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="FlatChip">
+        <attr name="flatColor" />
+        <attr name="android:checked" />
+    </declare-styleable>
+
+    <declare-styleable name="FlatBadge">
+        <attr name="flatCount" format="integer" />
+        <attr name="flatColor" />
+    </declare-styleable>
+</resources>

@@ -1,0 +1,696 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Screen 2 for the Neumorphism SDK, in the order every style screen uses. Neumorphic views keep
+  room for their shadows inside their bounds; the neu_bleed_* margins line their faces up with the
+  section text. Rows of repeated tiles are built in code (NeuShowcaseActivity).
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <com.styleuikit.neumorphic.NeumorphicToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:uiNavIcon="@drawable/ui_ic_arrow_left"
+            app:uiTitle="@string/style_neu" />
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/scroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false">
+
+            <LinearLayout
+                android:id="@+id/content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="24dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="112dp">
+
+                <!-- ===== Example screen ===== -->
+                <TextView
+                    android:id="@+id/sec_example"
+                    style="@style/Screen.SectionTitle"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/sec_example"
+                    android:textColor="@color/neu_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/sec_example_desc"
+                    android:textColor="@color/neu_muted" />
+
+                <com.styleuikit.neumorphic.NeumorphicCard
+                    android:id="@+id/hero"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/neu_bleed_medium"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:paddingHorizontal="20dp"
+                    android:paddingVertical="18dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ui_ic_sun"
+                            app:tint="@color/neu_sun" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/neu_morning"
+                                android:textColor="@color/neu_ink"
+                                android:textSize="18sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="@string/neu_morning_sub"
+                                android:textColor="@color/neu_muted"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ui_ic_chevron_right"
+                            app:tint="@color/neu_muted" />
+                    </LinearLayout>
+                </com.styleuikit.neumorphic.NeumorphicCard>
+
+                <!-- Four round actions, the current one pressed in. Built in code. -->
+                <LinearLayout
+                    android:id="@+id/quick_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/neu_bleed_small"
+                    android:layout_marginTop="4dp"
+                    android:orientation="horizontal" />
+
+                <com.styleuikit.neumorphic.NeumorphicCard
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/neu_bleed_medium"
+                    android:layout_marginTop="4dp"
+                    android:paddingHorizontal="20dp"
+                    android:paddingVertical="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ui_ic_chart"
+                                app:tint="@color/neu_accent" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:text="@string/ex_progress"
+                                android:textColor="@color/neu_ink"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="78%"
+                                android:textColor="@color/neu_ink"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                tools:ignore="HardcodedText" />
+                        </LinearLayout>
+
+                        <com.styleuikit.neumorphic.NeumorphicProgressBar
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:contentDescription="@string/ex_progress"
+                            app:uiProgress="78" />
+                    </LinearLayout>
+                </com.styleuikit.neumorphic.NeumorphicCard>
+
+                <!-- ===== Basic ===== -->
+                <TextView
+                    android:id="@+id/sec_basic"
+                    style="@style/Screen.SectionTitle"
+                    android:text="@string/sec_basic"
+                    android:textColor="@color/neu_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/neu_rule"
+                    android:textColor="@color/neu_muted" />
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/neu_core"
+                    android:textColor="@color/neu_muted" />
+
+                <LinearLayout
+                    android:id="@+id/fx_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/neu_bleed_small"
+                    android:orientation="horizontal" />
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_buttons"
+                    android:textColor="@color/neu_muted" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/neu_bleed_small"
+                    android:orientation="horizontal">
+
+                    <com.styleuikit.neumorphic.NeumorphicButton
+                        android:id="@+id/btn_play"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:drawableStart="@drawable/ui_ic_play"
+                        android:text="@string/act_play" />
+
+                    <com.styleuikit.neumorphic.NeumorphicButton
+                        android:id="@+id/btn_save"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/act_save"
+                        app:neuAccent="true" />
+                </LinearLayout>
+
+                <com.styleuikit.neumorphic.NeumorphicButton
+                    android:id="@+id/btn_disabled"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/neu_bleed_small"
+                    android:enabled="false"
+                    android:text="@string/act_disabled" />
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/neu_states"
+                    android:textColor="@color/neu_muted" />
+
+                <LinearLayout
+                    android:id="@+id/states_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/neu_bleed_small"
+                    android:orientation="horizontal" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/neu_fab_note"
+                    android:textColor="@color/neu_muted" />
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/neu_shapes"
+                    android:textColor="@color/neu_muted" />
+
+                <LinearLayout
+                    android:id="@+id/shapes_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/neu_bleed_small"
+                    android:orientation="horizontal" />
+
+                <!-- ===== Input ===== -->
+                <TextView
+                    android:id="@+id/sec_input"
+                    style="@style/Screen.SectionTitle"
+                    android:text="@string/sec_input"
+                    android:textColor="@color/neu_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/neu_input_desc"
+                    android:textColor="@color/neu_muted" />
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/cap_search"
+                    android:textColor="@color/neu_muted" />
+
+                <com.styleuikit.neumorphic.NeumorphicSearchBar
+                    android:id="@+id/search"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/ui_search_hint"
+                    app:uiShowMic="true" />
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_field"
+                    android:textColor="@color/neu_muted" />
+
+                <com.styleuikit.neumorphic.NeumorphicTextField
+                    android:id="@+id/email"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/scr_field_email_hint"
+                    android:inputType="textEmailAddress"
+                    app:uiHelper="@string/field_email_help"
+                    app:uiLabel="@string/field_email" />
+
+                <com.styleuikit.neumorphic.NeumorphicButton
+                    android:id="@+id/email_check"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginEnd="@dimen/neu_bleed_small"
+                    android:text="@string/act_check" />
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/neu_panel"
+                    android:textColor="@color/neu_muted" />
+
+                <com.styleuikit.neumorphic.NeumorphicPanel
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/neu_bleed_large"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="12dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <com.styleuikit.neumorphic.NeumorphicSwitch
+                            android:id="@+id/switch_wifi"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:checked="true"
+                            android:text="@string/toggle_wifi" />
+
+                        <com.styleuikit.neumorphic.NeumorphicSwitch
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/toggle_updates" />
+
+                        <com.styleuikit.neumorphic.NeumorphicCheckbox
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:checked="true"
+                            android:text="@string/toggle_terms" />
+
+                        <com.styleuikit.neumorphic.NeumorphicCheckbox
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/toggle_news" />
+
+                        <TextView
+                            android:id="@+id/slider_label"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:textColor="@color/neu_ink"
+                            android:textSize="15sp" />
+
+                        <com.styleuikit.neumorphic.NeumorphicSlider
+                            android:id="@+id/slider"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/cap_slider"
+                            app:uiStepSize="5"
+                            app:uiValue="40"
+                            app:uiValueFrom="0"
+                            app:uiValueTo="100" />
+                    </LinearLayout>
+                </com.styleuikit.neumorphic.NeumorphicPanel>
+
+                <!-- ===== Data ===== -->
+                <TextView
+                    android:id="@+id/sec_data"
+                    style="@style/Screen.SectionTitle"
+                    android:text="@string/sec_data"
+                    android:textColor="@color/neu_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/neu_data_desc"
+                    android:textColor="@color/neu_muted" />
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/neu_metrics"
+                    android:textColor="@color/neu_muted" />
+
+                <com.styleuikit.neumorphic.NeumorphicCard
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/neu_bleed_medium"
+                    android:padding="8dp">
+
+                    <LinearLayout
+                        android:id="@+id/metrics_row"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" />
+                </com.styleuikit.neumorphic.NeumorphicCard>
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_progress"
+                    android:textColor="@color/neu_muted" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.styleuikit.neumorphic.NeumorphicProgressBar
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/cap_progress"
+                        app:uiProgress="64"
+                        app:uiShape="ring"
+                        app:uiShowLabel="true" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="24dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/neu_steps"
+                            android:textColor="@color/neu_ink"
+                            android:textSize="14sp" />
+
+                        <com.styleuikit.neumorphic.NeumorphicProgressBar
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:contentDescription="@string/neu_steps"
+                            app:uiProgress="82" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:text="@string/neu_sleep"
+                            android:textColor="@color/neu_ink"
+                            android:textSize="14sp" />
+
+                        <com.styleuikit.neumorphic.NeumorphicProgressBar
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:contentDescription="@string/neu_sleep"
+                            app:uiProgress="45" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- ===== Layout ===== -->
+                <TextView
+                    android:id="@+id/sec_layout"
+                    style="@style/Screen.SectionTitle"
+                    android:text="@string/sec_layout"
+                    android:textColor="@color/neu_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/sec_layout_desc"
+                    android:textColor="@color/neu_muted" />
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/cap_cards"
+                    android:textColor="@color/neu_muted" />
+
+                <com.styleuikit.neumorphic.NeumorphicCard
+                    android:id="@+id/card_nature"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/neu_bleed_medium"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:padding="12dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <com.styleuikit.neumorphic.NeumorphicCard
+                            android:layout_width="80dp"
+                            android:layout_height="80dp"
+                            app:neuCornerRadius="14dp"
+                            app:neuDepth="small"
+                            app:neuShape="inset">
+
+                            <ImageView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:importantForAccessibility="no"
+                                android:scaleType="center"
+                                android:src="@drawable/ui_ic_image"
+                                app:tint="@color/neu_accent" />
+                        </com.styleuikit.neumorphic.NeumorphicCard>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/card_nature"
+                                android:textColor="@color/neu_ink"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="@string/card_nature_sub"
+                                android:textColor="@color/neu_muted"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_marginEnd="8dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ui_ic_chevron_right"
+                            app:tint="@color/neu_muted" />
+                    </LinearLayout>
+                </com.styleuikit.neumorphic.NeumorphicCard>
+
+                <com.styleuikit.neumorphic.NeumorphicCard
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/neu_bleed_medium"
+                    android:padding="20dp"
+                    app:neuShape="inset">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:lineSpacingMultiplier="1.2"
+                        android:text="@string/neu_inset_card"
+                        android:textColor="@color/neu_muted"
+                        android:textSize="14sp" />
+                </com.styleuikit.neumorphic.NeumorphicCard>
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_toolbar"
+                    android:textColor="@color/neu_muted" />
+
+                <com.styleuikit.neumorphic.NeumorphicCard
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/neu_bleed_medium">
+
+                    <com.styleuikit.neumorphic.NeumorphicToolbar
+                        android:id="@+id/demo_bar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@android:color/transparent"
+                        app:uiTitle="@string/ex_settings" />
+                </com.styleuikit.neumorphic.NeumorphicCard>
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_bottom_nav"
+                    android:textColor="@color/neu_muted" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:layout_marginTop="0dp"
+                    android:text="@string/neu_nav_note"
+                    android:textColor="@color/neu_muted" />
+
+                <!-- ===== Feedback ===== -->
+                <TextView
+                    android:id="@+id/sec_feedback"
+                    style="@style/Screen.SectionTitle"
+                    android:text="@string/sec_feedback"
+                    android:textColor="@color/neu_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/sec_feedback_desc"
+                    android:textColor="@color/neu_muted" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/neu_bleed_small"
+                    android:orientation="horizontal">
+
+                    <com.styleuikit.neumorphic.NeumorphicButton
+                        android:id="@+id/show_dialog"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/act_show_dialog" />
+
+                    <com.styleuikit.neumorphic.NeumorphicButton
+                        android:id="@+id/show_snackbar"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/act_show_snackbar" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_loading"
+                    android:textColor="@color/neu_muted" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.styleuikit.neumorphic.NeumorphicButton
+                        android:id="@+id/upload"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/neu_bleed_small"
+                        android:drawableStart="@drawable/ui_ic_refresh"
+                        android:text="@string/act_upload"
+                        app:neuAccent="true" />
+
+                    <com.styleuikit.neumorphic.NeumorphicProgressBar
+                        android:id="@+id/upload_progress"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:contentDescription="@string/cap_loading"
+                        app:uiProgress="0" />
+                </LinearLayout>
+
+                <!-- ===== Theme ===== -->
+                <TextView
+                    android:id="@+id/sec_theme"
+                    style="@style/Screen.SectionTitle"
+                    android:text="@string/sec_theme"
+                    android:textColor="@color/neu_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/sec_theme_desc"
+                    android:textColor="@color/neu_muted" />
+
+                <com.styleuikit.neumorphic.NeumorphicCard
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/neu_bleed_medium"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="4dp">
+
+                    <com.styleuikit.neumorphic.NeumorphicSwitch
+                        android:id="@+id/dark_switch"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/theme_toggle_label" />
+                </com.styleuikit.neumorphic.NeumorphicCard>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <com.styleuikit.neumorphic.NeumorphicBottomNavigation
+            android:id="@+id/bottom_nav"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:uiMenu="@menu/screen_nav" />
+    </LinearLayout>
+
+    <com.styleuikit.neumorphic.NeumorphicFab
+        android:id="@+id/fab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="8dp"
+        android:contentDescription="@string/act_new" />
+</FrameLayout>

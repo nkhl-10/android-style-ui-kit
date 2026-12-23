@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A darker desk and dimmer materials at night; inks keep 4.5:1 or more. -->
+    <color name="skeuo_page_light">#4A2E19</color>
+    <color name="skeuo_page_dark">#2E1C0F</color>
+    <color name="skeuo_leather">#6E4122</color>
+    <color name="skeuo_paper">#DCCDAF</color>
+    <color name="skeuo_wood">#74461F</color>
+    <color name="skeuo_metal">#A2A8B0</color>
+    <color name="skeuo_glass">#80667A96</color>
+</resources>

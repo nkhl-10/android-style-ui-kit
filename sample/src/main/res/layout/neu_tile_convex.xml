@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A core-effect tile on the Neumorphism screen: raised with a soft light-to-shade face. -->
+<com.styleuikit.neumorphic.NeumorphicCard xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="72dp"
+    android:layout_height="72dp"
+    android:importantForAccessibility="no"
+    app:neuCornerRadius="16dp"
+    app:neuDepth="small"
+    app:neuShape="convex" />

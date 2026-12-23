@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Every neumorphic view keeps room for its shadows inside its bounds (Neu.Depth.margin). A
+      negative margin of the same size lines its face up with the text around it.
+    -->
+    <dimen name="neu_bleed_small">-9dp</dimen>
+    <dimen name="neu_bleed_medium">-15dp</dimen>
+    <dimen name="neu_bleed_large">-24dp</dimen>
+</resources>

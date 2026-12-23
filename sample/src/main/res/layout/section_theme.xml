@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 07 Theme: Light/Dark, Typography, Shapes, Spacing, Icons. Colours (the token table) follow in the
+     activity layout, where the library's original token demos live. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/sec_theme"
+        style="@style/Showcase.Overline"
+        android:layout_marginTop="@dimen/section_gap"
+        android:text="@string/sec_theme_overline" />
+
+    <TextView
+        style="@style/Showcase.H2"
+        android:text="@string/sec_theme_title" />
+
+    <TextView
+        style="@style/Showcase.Body"
+        android:text="@string/sec_theme_body" />
+
+    <!-- Light / Dark -->
+    <TextView
+        android:id="@+id/demo_light_dark"
+        style="@style/Showcase.Api"
+        android:text="@string/api_light_dark" />
+
+    <TextView
+        style="@style/Showcase.Caption"
+        android:text="@string/demo_light_dark" />
+
+    <com.styleuikit.liquidglass.kit.GlassStack
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/demo_gap"
+        android:orientation="horizontal"
+        app:lgGap="12dp">
+
+        <com.styleuikit.liquidglass.kit.GlassButton
+            android:id="@+id/btn_light"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/theme_light"
+            app:icon="@drawable/lg_ic_sun" />
+
+        <com.styleuikit.liquidglass.kit.GlassButton
+            android:id="@+id/btn_dark"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/theme_dark"
+            app:icon="@drawable/lg_ic_moon" />
+    </com.styleuikit.liquidglass.kit.GlassStack>
+
+    <!-- Typography -->
+    <TextView
+        android:id="@+id/demo_typography"
+        style="@style/Showcase.Api"
+        android:text="@string/api_typography" />
+
+    <TextView
+        style="@style/Showcase.Caption"
+        android:text="@string/demo_typography" />
+
+    <com.styleuikit.liquidglass.GlassCard
+        android:id="@+id/type_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/demo_gap"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="12dp" />
+
+    <!-- Shapes -->
+    <TextView
+        android:id="@+id/demo_shapes"
+        style="@style/Showcase.Api"
+        android:text="@string/api_shapes" />
+
+    <TextView
+        style="@style/Showcase.Caption"
+        android:text="@string/demo_shapes" />
+
+    <com.styleuikit.liquidglass.kit.GlassGrid
+        android:id="@+id/shape_grid"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/demo_gap"
+        app:lgColumns="5"
+        app:lgGap="8dp" />
+
+    <!-- Depth -->
+    <TextView
+        android:id="@+id/demo_depth"
+        style="@style/Showcase.Api"
+        android:text="@string/api_depth" />
+
+    <TextView
+        style="@style/Showcase.Caption"
+        android:text="@string/demo_depth" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/demo_gap"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="horizontal"
+        android:paddingHorizontal="4dp"
+        android:paddingBottom="20dp">
+
+        <com.styleuikit.liquidglass.GlassCard
+            android:layout_width="0dp"
+            android:layout_height="88dp"
+            android:layout_weight="1"
+            android:gravity="center">
+
+            <com.styleuikit.liquidglass.kit.GlassTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/depth_flat"
+                app:lgTextRole="label" />
+        </com.styleuikit.liquidglass.GlassCard>
+
+        <com.styleuikit.liquidglass.GlassCard
+            android:layout_width="0dp"
+            android:layout_height="88dp"
+            android:layout_weight="1"
+            android:layout_marginStart="16dp"
+            android:gravity="center"
+            app:glassElevation="4dp">
+
+            <com.styleuikit.liquidglass.kit.GlassTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/depth_low"
+                app:lgTextRole="label" />
+        </com.styleuikit.liquidglass.GlassCard>
+
+        <com.styleuikit.liquidglass.GlassCard
+            android:layout_width="0dp"
+            android:layout_height="88dp"
+            android:layout_weight="1"
+            android:layout_marginStart="16dp"
+            android:gravity="center"
+            app:glassElevation="12dp">
+
+            <com.styleuikit.liquidglass.kit.GlassTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/depth_high"
+                app:lgTextRole="label" />
+        </com.styleuikit.liquidglass.GlassCard>
+    </LinearLayout>
+
+    <!-- Spacing -->
+    <TextView
+        android:id="@+id/demo_spacing"
+        style="@style/Showcase.Api"
+        android:text="@string/api_spacing" />
+
+    <TextView
+        style="@style/Showcase.Caption"
+        android:text="@string/demo_spacing" />
+
+    <com.styleuikit.liquidglass.GlassCard
+        android:id="@+id/spacing_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/demo_gap"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="12dp" />
+
+    <!-- Icons -->
+    <TextView
+        android:id="@+id/demo_icons"
+        style="@style/Showcase.Api" />
+
+    <TextView
+        style="@style/Showcase.Caption"
+        android:text="@string/demo_icons" />
+
+    <com.styleuikit.liquidglass.GlassCard
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/demo_gap"
+        android:orientation="vertical"
+        android:paddingHorizontal="4dp"
+        android:paddingVertical="12dp">
+
+        <com.styleuikit.liquidglass.kit.GlassGrid
+            android:id="@+id/icon_grid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:lgColumns="4"
+            app:lgGap="0dp" />
+    </com.styleuikit.liquidglass.GlassCard>
+</LinearLayout>

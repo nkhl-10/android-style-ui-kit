@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lg_search_hint">Search</string>
+    <string name="lg_cd_clear_search">Clear search</string>
+    <string name="lg_cd_fab_menu_open">Show more actions</string>
+    <string name="lg_cd_fab_menu_close">Hide actions</string>
+    <string name="lg_loading">Loading…</string>
+    <string name="lg_cd_color_picker">Colour picker</string>
+    <string name="lg_cd_color_selected">Colour picker, %1$s selected</string>
+    <string name="lg_cancel">Cancel</string>
+    <string name="lg_ok">OK</string>
+    <string name="lg_select">Select</string>
+    <string name="lg_cd_badge_count">%1$d new</string>
+    <string name="lg_cd_selected">Selected</string>
+</resources>

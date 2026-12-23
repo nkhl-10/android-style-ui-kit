@@ -1,0 +1,756 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Screen 2 for the Claymorphism SDK, in the order every style screen uses. Clay views keep room
+  for their drop shadow inside their bounds; the clay_bleed_* margins line their faces up with the
+  section text. Rows of repeated parts are built in code (ClayShowcaseActivity).
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <com.styleuikit.clay.ClayToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:uiNavIcon="@drawable/ui_ic_arrow_left"
+            app:uiTitle="@string/style_clay" />
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/scroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false">
+
+            <LinearLayout
+                android:id="@+id/content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="24dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="120dp">
+
+                <!-- ===== Example screen ===== -->
+                <TextView
+                    android:id="@+id/sec_example"
+                    style="@style/Screen.SectionTitle"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/sec_example"
+                    android:textColor="@color/clay_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/sec_example_desc"
+                    android:textColor="@color/clay_muted" />
+
+                <com.styleuikit.clay.ClayCard
+                    android:id="@+id/hero"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/clay_bleed_medium"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:paddingHorizontal="20dp"
+                    android:paddingVertical="20dp"
+                    app:clayColor="@color/clay_accent"
+                    app:clayFloat="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ui_ic_home"
+                                app:tint="@android:color/white" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                android:text="@string/clay_welcome"
+                                android:textColor="@android:color/white"
+                                android:textSize="22sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="@string/clay_welcome_sub"
+                                android:textColor="@android:color/white"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+
+                        <FrameLayout
+                            android:id="@+id/hero_go_slot"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom" />
+                    </LinearLayout>
+                </com.styleuikit.clay.ClayCard>
+
+                <!-- Four quick actions: clay tiles with coloured icons. Built in code. -->
+                <LinearLayout
+                    android:id="@+id/quick_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/clay_bleed_small"
+                    android:layout_marginTop="4dp"
+                    android:orientation="horizontal" />
+
+                <com.styleuikit.clay.ClayCard
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/clay_bleed_medium"
+                    android:layout_marginTop="4dp"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="@drawable/bg_clay_tile_blue"
+                            android:importantForAccessibility="no"
+                            android:scaleType="center"
+                            android:src="@drawable/ui_ic_star"
+                            app:tint="@color/clay_blue_ink" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="@string/ex_progress"
+                                    android:textColor="@color/clay_ink"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="78%"
+                                    android:textColor="@color/clay_ink"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold"
+                                    tools:ignore="HardcodedText" />
+                            </LinearLayout>
+
+                            <com.styleuikit.clay.ClayProgressBar
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:contentDescription="@string/ex_progress"
+                                app:uiProgress="78" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.styleuikit.clay.ClayCard>
+
+                <!-- ===== Basic ===== -->
+                <TextView
+                    android:id="@+id/sec_basic"
+                    style="@style/Screen.SectionTitle"
+                    android:text="@string/sec_basic"
+                    android:textColor="@color/clay_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/clay_rule"
+                    android:textColor="@color/clay_muted" />
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/cap_buttons"
+                    android:textColor="@color/clay_muted" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/clay_bleed_small"
+                    android:orientation="horizontal">
+
+                    <com.styleuikit.clay.ClayButton
+                        android:id="@+id/btn_play"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:drawableStart="@drawable/ui_ic_play"
+                        android:text="@string/act_play" />
+
+                    <com.styleuikit.clay.ClayButton
+                        android:id="@+id/btn_cancel"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/act_cancel"
+                        app:clayVariant="soft" />
+                </LinearLayout>
+
+                <com.styleuikit.clay.ClayButton
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/clay_bleed_small"
+                    android:enabled="false"
+                    android:text="@string/act_disabled" />
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_icon_buttons"
+                    android:textColor="@color/clay_muted" />
+
+                <LinearLayout
+                    android:id="@+id/icon_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/clay_bleed_small"
+                    android:orientation="horizontal" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/clay_float_note"
+                    android:textColor="@color/clay_muted" />
+
+                <!-- ===== Input ===== -->
+                <TextView
+                    android:id="@+id/sec_input"
+                    style="@style/Screen.SectionTitle"
+                    android:text="@string/sec_input"
+                    android:textColor="@color/clay_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/clay_input_desc"
+                    android:textColor="@color/clay_muted" />
+
+                <com.styleuikit.clay.ClaySearchBar
+                    android:id="@+id/search"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/clay_bleed_small"
+                    android:hint="@string/ui_search_hint"
+                    app:uiShowMic="true" />
+
+                <com.styleuikit.clay.ClayCard
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/clay_bleed_medium"
+                    android:layout_marginTop="8dp"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="8dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <com.styleuikit.clay.ClaySwitch
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:checked="true"
+                            android:text="@string/toggle_wifi" />
+
+                        <com.styleuikit.clay.ClaySwitch
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/toggle_updates" />
+
+                        <com.styleuikit.clay.ClayCheckbox
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:checked="true"
+                            android:text="@string/toggle_terms" />
+
+                        <com.styleuikit.clay.ClayCheckbox
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/toggle_news" />
+
+                        <TextView
+                            android:id="@+id/slider_label"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:layout_marginTop="8dp"
+                            android:textColor="@color/clay_ink"
+                            android:textSize="15sp" />
+
+                        <com.styleuikit.clay.ClaySlider
+                            android:id="@+id/slider"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/cap_slider"
+                            app:uiStepSize="5"
+                            app:uiValue="60"
+                            app:uiValueFrom="0"
+                            app:uiValueTo="100" />
+                    </LinearLayout>
+                </com.styleuikit.clay.ClayCard>
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_chips"
+                    android:textColor="@color/clay_muted" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/clay_bleed_small"
+                    android:orientation="horizontal">
+
+                    <com.styleuikit.clay.ClayChip
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/chip_new"
+                        app:clayColor="@color/clay_blue"
+                        app:clayInk="@color/clay_blue_ink" />
+
+                    <com.styleuikit.clay.ClayChip
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/clay_chip_hot"
+                        app:clayColor="@color/clay_orange"
+                        app:clayInk="@color/clay_orange_ink" />
+
+                    <com.styleuikit.clay.ClayChip
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/chip_pro"
+                        app:clayColor="@color/clay_purple"
+                        app:clayInk="@color/clay_purple_ink" />
+
+                    <com.styleuikit.clay.ClayChip
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/chip_free"
+                        app:clayColor="@color/clay_mint"
+                        app:clayInk="@color/clay_mint_ink" />
+                </LinearLayout>
+
+                <!-- ===== Data ===== -->
+                <TextView
+                    android:id="@+id/sec_data"
+                    style="@style/Screen.SectionTitle"
+                    android:text="@string/sec_data"
+                    android:textColor="@color/clay_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/clay_data_desc"
+                    android:textColor="@color/clay_muted" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.styleuikit.clay.ClayProgressBar
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/cap_progress"
+                        app:uiProgress="85"
+                        app:uiShape="ring"
+                        app:uiShowLabel="true" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="24dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/neu_steps"
+                            android:textColor="@color/clay_ink"
+                            android:textSize="14sp" />
+
+                        <com.styleuikit.clay.ClayProgressBar
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:contentDescription="@string/neu_steps"
+                            app:uiProgress="70" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:text="@string/neu_sleep"
+                            android:textColor="@color/clay_ink"
+                            android:textSize="14sp" />
+
+                        <com.styleuikit.clay.ClayProgressBar
+                            android:id="@+id/progress_sleep"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:contentDescription="@string/neu_sleep"
+                            app:uiProgress="45" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/clay_avatars"
+                    android:textColor="@color/clay_muted" />
+
+                <LinearLayout
+                    android:id="@+id/avatar_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/clay_bleed_small"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.styleuikit.clay.ClayAvatar
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/clay_person_1"
+                        android:text="AL"
+                        app:clayColor="@color/clay_purple"
+                        tools:ignore="HardcodedText" />
+
+                    <com.styleuikit.clay.ClayAvatar
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/clay_person_2"
+                        android:text="RM"
+                        app:clayColor="@color/clay_mint"
+                        tools:ignore="HardcodedText" />
+
+                    <com.styleuikit.clay.ClayAvatar
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/clay_person_3"
+                        android:text="SC"
+                        app:clayColor="@color/clay_orange"
+                        tools:ignore="HardcodedText" />
+
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <com.styleuikit.clay.ClayBadge
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:clayCount="3" />
+
+                    <com.styleuikit.clay.ClayBadge
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        app:clayColor="@color/clay_accent"
+                        app:clayCount="120" />
+                </LinearLayout>
+
+                <com.styleuikit.clay.ClayCard
+                    android:id="@+id/card_update"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/clay_bleed_medium"
+                    android:layout_marginTop="8dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:padding="14dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="@drawable/bg_clay_tile_yellow"
+                            android:importantForAccessibility="no"
+                            android:scaleType="center"
+                            android:src="@drawable/ui_ic_bell"
+                            app:tint="@color/clay_yellow_ink" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/clay_update"
+                                android:textColor="@color/clay_ink"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="@string/clay_update_sub"
+                                android:textColor="@color/clay_muted"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ui_ic_chevron_right"
+                            app:tint="@color/clay_muted" />
+                    </LinearLayout>
+                </com.styleuikit.clay.ClayCard>
+
+                <!-- ===== Layout ===== -->
+                <TextView
+                    android:id="@+id/sec_layout"
+                    style="@style/Screen.SectionTitle"
+                    android:text="@string/sec_layout"
+                    android:textColor="@color/clay_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/sec_layout_desc"
+                    android:textColor="@color/clay_muted" />
+
+                <com.styleuikit.clay.ClayCard
+                    android:id="@+id/card_tip"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/clay_bleed_medium"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:padding="16dp"
+                    app:clayColor="@color/clay_yellow">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ui_ic_info"
+                            app:tint="@color/clay_yellow_ink" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/clay_tip"
+                                android:textColor="@color/clay_yellow_ink"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="@string/clay_tip_sub"
+                                android:textColor="@color/clay_yellow_ink"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ui_ic_chevron_right"
+                            app:tint="@color/clay_yellow_ink" />
+                    </LinearLayout>
+                </com.styleuikit.clay.ClayCard>
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_toolbar"
+                    android:textColor="@color/clay_muted" />
+
+                <com.styleuikit.clay.ClayCard
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/clay_bleed_medium">
+
+                    <com.styleuikit.clay.ClayToolbar
+                        android:id="@+id/demo_bar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@android:color/transparent"
+                        app:uiTitle="@string/ex_settings" />
+                </com.styleuikit.clay.ClayCard>
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_bottom_nav"
+                    android:textColor="@color/clay_muted" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:layout_marginTop="0dp"
+                    android:text="@string/clay_nav_note"
+                    android:textColor="@color/clay_muted" />
+
+                <!-- ===== Feedback ===== -->
+                <TextView
+                    android:id="@+id/sec_feedback"
+                    style="@style/Screen.SectionTitle"
+                    android:text="@string/sec_feedback"
+                    android:textColor="@color/clay_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/sec_feedback_desc"
+                    android:textColor="@color/clay_muted" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/clay_bleed_small"
+                    android:orientation="horizontal">
+
+                    <com.styleuikit.clay.ClayButton
+                        android:id="@+id/show_dialog"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/act_show_dialog"
+                        app:clayVariant="soft" />
+
+                    <com.styleuikit.clay.ClayButton
+                        android:id="@+id/show_snackbar"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/act_show_snackbar"
+                        app:clayVariant="soft" />
+                </LinearLayout>
+
+                <com.styleuikit.clay.ClayButton
+                    android:id="@+id/show_sheet"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/clay_bleed_small"
+                    android:text="@string/act_show_sheet"
+                    app:clayVariant="soft" />
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_loading"
+                    android:textColor="@color/clay_muted" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.styleuikit.clay.ClayButton
+                        android:id="@+id/upload"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/clay_bleed_small"
+                        android:drawableStart="@drawable/ui_ic_refresh"
+                        android:text="@string/act_upload" />
+
+                    <com.styleuikit.clay.ClayProgressBar
+                        android:id="@+id/upload_progress"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:contentDescription="@string/cap_loading"
+                        app:uiProgress="0" />
+                </LinearLayout>
+
+                <!-- ===== Theme ===== -->
+                <TextView
+                    android:id="@+id/sec_theme"
+                    style="@style/Screen.SectionTitle"
+                    android:text="@string/sec_theme"
+                    android:textColor="@color/clay_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/sec_theme_desc"
+                    android:textColor="@color/clay_muted" />
+
+                <com.styleuikit.clay.ClayCard
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/clay_bleed_medium"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="4dp">
+
+                    <com.styleuikit.clay.ClaySwitch
+                        android:id="@+id/dark_switch"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/theme_toggle_label" />
+                </com.styleuikit.clay.ClayCard>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <com.styleuikit.clay.ClayBottomNavigation
+            android:id="@+id/bottom_nav"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="4dp"
+            app:uiMenu="@menu/screen_nav" />
+    </LinearLayout>
+
+    <com.styleuikit.clay.ClayFab
+        android:id="@+id/fab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="6dp"
+        android:contentDescription="@string/act_new" />
+</FrameLayout>

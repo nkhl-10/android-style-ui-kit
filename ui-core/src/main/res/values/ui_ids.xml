@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Where a view lifted out of a snackbar's way goes back to. -->
+    <item name="ui_lift_rest" type="id" />
+</resources>

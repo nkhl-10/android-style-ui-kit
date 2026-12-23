@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared by every style screen. -->
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_favorite">Favorite</string>
+    <string name="nav_profile">Profile</string>
+    <string name="screen_theme_toggle">Switch light or dark theme</string>
+
+    <string name="sec_example">Example screen</string>
+    <string name="sec_example_desc">How the parts look together in a real app.</string>
+    <string name="sec_basic">Basic</string>
+    <string name="sec_basic_desc">Buttons, icon buttons and the floating action button.</string>
+    <string name="sec_input">Input</string>
+    <string name="sec_input_desc">Search, text fields, switches, checkboxes, radio buttons, sliders and chips.</string>
+    <string name="sec_data">Data</string>
+    <string name="sec_data_desc">Cards, list rows, progress and badges.</string>
+    <string name="sec_layout">Layout</string>
+    <string name="sec_layout_desc">Bars, panels and how surfaces are grouped.</string>
+    <string name="sec_feedback">Feedback</string>
+    <string name="sec_feedback_desc">Dialogs, messages and loading.</string>
+    <string name="sec_theme">Theme</string>
+    <string name="sec_theme_desc">Every component follows light and dark from the theme.</string>
+
+    <string name="cap_buttons">Buttons</string>
+    <string name="cap_icon_buttons">Icon buttons</string>
+    <string name="cap_fab">Floating action button</string>
+    <string name="cap_search">Search bar</string>
+    <string name="cap_field">Text field</string>
+    <string name="cap_toggles">Switch, checkbox and radio</string>
+    <string name="cap_slider">Slider</string>
+    <string name="cap_chips">Chips</string>
+    <string name="cap_cards">Cards</string>
+    <string name="cap_list">List rows</string>
+    <string name="cap_progress">Progress</string>
+    <string name="cap_badges">Badges</string>
+    <string name="cap_toolbar">Toolbar</string>
+    <string name="cap_bottom_nav">Bottom navigation</string>
+    <string name="cap_dialog">Dialog</string>
+    <string name="cap_snackbar">Snackbar</string>
+    <string name="cap_loading">Loading</string>
+    <string name="cap_palette">Palette</string>
+
+    <string name="act_button">Button</string>
+    <string name="act_outline">Outline</string>
+    <string name="act_text">Text button</string>
+    <string name="act_disabled">Disabled</string>
+    <string name="act_play">Play</string>
+    <string name="act_cancel">Cancel</string>
+    <string name="act_ok">OK</string>
+    <string name="act_save">Save</string>
+    <string name="act_undo">Undo</string>
+    <string name="act_check">Check</string>
+    <string name="act_show_dialog">Show dialog</string>
+    <string name="act_show_snackbar">Show snackbar</string>
+    <string name="act_upload">Simulate upload</string>
+    <string name="act_new">New item</string>
+
+    <string name="ex_welcome">Welcome to %1$s</string>
+    <string name="ex_welcome_sub">Simple UI. Better experience.</string>
+    <string name="ex_open">Open</string>
+    <string name="ex_progress">Your progress</string>
+    <string name="ex_quick">Quick actions</string>
+    <string name="ex_see_all">See all</string>
+    <string name="ex_notifications">Notifications</string>
+    <string name="ex_calendar">Calendar</string>
+    <string name="ex_favorites">Favorites</string>
+    <string name="ex_stats">Stats</string>
+    <string name="ex_like">Like</string>
+    <string name="ex_settings">Settings</string>
+    <string name="ex_home">Home</string>
+
+    <string name="field_email">Email</string>
+    <string name="scr_field_email_hint">name@example.com</string>
+    <string name="field_email_help">We never share your email.</string>
+    <string name="scr_field_email_error">Enter an email like name@example.com.</string>
+    <string name="toggle_wifi">Wi-Fi</string>
+    <string name="toggle_updates">Auto-update apps</string>
+    <string name="toggle_terms">I accept the terms</string>
+    <string name="toggle_news">Send me news</string>
+    <string name="radio_daily">Daily</string>
+    <string name="radio_weekly">Weekly</string>
+    <string name="radio_never">Never</string>
+    <string name="scr_slider_volume">Volume: %1$d%%</string>
+    <string name="chip_all">All</string>
+    <string name="chip_new">New</string>
+    <string name="chip_pro">Pro</string>
+    <string name="chip_free">Free</string>
+
+    <string name="card_nature">Beautiful nature</string>
+    <string name="card_nature_sub">Explore the world</string>
+    <string name="row_person">John Doe</string>
+    <string name="row_person_sub">Developer</string>
+    <string name="row_support">Call support</string>
+    <string name="row_support_sub">Mon to Fri, 9 to 6</string>
+    <string name="row_storage">Storage</string>
+    <string name="row_storage_sub">60% of 128 GB used</string>
+    <string name="badge_bell">Notifications</string>
+    <string name="badge_mail">Mail</string>
+
+    <string name="dlg_title">Are you sure?</string>
+    <string name="dlg_message">Do you want to continue? You can change this later in settings.</string>
+    <string name="msg_saved">Saved successfully</string>
+    <string name="msg_restored">Restored</string>
+    <string name="msg_search">Searching for “%1$s”</string>
+    <string name="msg_voice">Voice search is not part of the demo.</string>
+    <string name="msg_tapped">%1$s tapped</string>
+    <string name="msg_uploaded">Upload finished</string>
+    <string name="msg_fab">New item created</string>
+    <string name="msg_email_ok">That email looks right.</string>
+
+    <string name="theme_now_light">Light theme is on</string>
+    <string name="theme_now_dark">Dark theme is on</string>
+    <string name="theme_toggle_label">Dark theme</string>
+
+    <string name="screen_nav_note">The bar at the bottom of this screen is the real one: each tab jumps to a part of this page.</string>
+
+    <!-- Flat screen -->
+    <string name="flat_fab_note">The blue plus at the bottom right is the flat FAB. Flat has no shadow, so it stands out by colour alone: keep one per screen.</string>
+    <string name="flat_layout_blocks">Colour blocks</string>
+    <string name="flat_layout_blocks_desc">Flat layouts separate content with solid colour, not shadows.</string>
+    <string name="flat_bar_surface">Surface bar</string>
+
+    <!-- Neumorphism screen -->
+    <string name="neu_morning">Good morning!</string>
+    <string name="neu_morning_sub">Have a great day ahead</string>
+    <string name="neu_core">Core effects</string>
+    <string name="neu_fx_inner">Inner shadow</string>
+    <string name="neu_fx_outer">Outer shadow</string>
+    <string name="neu_fx_combined">Combined</string>
+    <string name="neu_fx_convex">Soft gradient</string>
+    <string name="neu_fx_color">Coloured</string>
+    <string name="neu_states">States</string>
+    <string name="neu_state_normal">Normal</string>
+    <string name="neu_state_pressed">Pressed</string>
+    <string name="neu_state_disabled">Disabled</string>
+    <string name="neu_state_active">Active</string>
+    <string name="neu_shapes">Shapes</string>
+    <string name="neu_shape_square">Square</string>
+    <string name="neu_shape_circle">Circle</string>
+    <string name="neu_shape_capsule">Capsule</string>
+    <string name="neu_panel">Raised panel, inset controls</string>
+    <string name="neu_metrics">Raised dashboard, inset metrics</string>
+    <string name="neu_steps">Steps</string>
+    <string name="neu_sleep">Sleep</string>
+    <string name="neu_heart">Heart</string>
+    <string name="neu_steps_value">8,240</string>
+    <string name="neu_sleep_value">7h 20m</string>
+    <string name="neu_heart_value">72 bpm</string>
+    <string name="neu_bar">Level bar</string>
+    <string name="neu_fab_note">The blue plus at the bottom right is the neumorphic FAB: an accent face that glows in its own colour.</string>
+    <string name="neu_rule">One surface colour, light from the top left. Raised parts lift off it; inset parts are pressed into it.</string>
+    <string name="neu_light">Light</string>
+    <string name="neu_dark">Dark</string>
+    <string name="neu_input_desc">Inset fields carved into the surface, and a raised panel holding inset controls.</string>
+    <string name="neu_data_desc">A raised dashboard with inset metrics, and progress in inset grooves.</string>
+    <string name="neu_inset_card">An inset card is pressed into the page: use it for content that sits inside something, like a well or a slot.</string>
+    <string name="neu_nav_note">The bar at the bottom of this screen is the real one: it is raised, and the current tab is pressed into it.</string>
+    <string name="neu_metric_desc">%1$s: %2$s</string>
+
+    <!-- Claymorphism screen -->
+    <string name="clay_welcome">Welcome to Claymorphism</string>
+    <string name="clay_welcome_sub">Soft, friendly and modern UI</string>
+    <string name="clay_rule">Inflated pastel shapes: a light inner highlight, a soft inner shade and one wide shadow below. Press anything to feel it squash and bounce.</string>
+    <string name="clay_float_note">The welcome card floats: it bobs twice when the screen opens and again when tapped, then rests, so it costs no battery while you read. With system animations off it never moves.</string>
+    <string name="clay_input_desc">A puffy search bar, switches, checkboxes, a slider and chips.</string>
+    <string name="clay_data_desc">Progress, avatars, badges and a notification card.</string>
+    <string name="clay_chip_hot">Hot</string>
+    <string name="clay_avatars">Avatars and badges</string>
+    <string name="clay_person_1">Ana Lee</string>
+    <string name="clay_person_2">Raj Mehta</string>
+    <string name="clay_person_3">Sam Cole</string>
+    <string name="clay_update">New update</string>
+    <string name="clay_update_sub">Version 2.0 is here!</string>
+    <string name="clay_tip">Smart tip</string>
+    <string name="clay_tip_sub">Try something new today!</string>
+    <string name="clay_nav_note">The bar at the bottom of this screen is the real one: the current tab sits on a pale clay pill and its icon bounces.</string>
+    <string name="cap_bottom_sheet">Bottom sheet</string>
+    <string name="act_show_sheet">Show bottom sheet</string>
+    <string name="clay_share">Share to</string>
+    <string name="clay_share_mail">Mail</string>
+    <string name="clay_share_photos">Photos</string>
+    <string name="clay_share_files">Files</string>
+    <string name="clay_share_phone">Phone</string>
+    <string name="msg_shared">Shared to %1$s</string>
+
+    <!-- Skeuomorphism screen -->
+    <string name="skeuo_wallet">My Wallet</string>
+    <string name="skeuo_wallet_sub">Keep your life organized</string>
+    <string name="skeuo_wallet_tab">Wallet</string>
+    <string name="skeuo_balance">Balance</string>
+    <string name="skeuo_balance_value">₹12,450</string>
+    <string name="skeuo_plan">Today’s plan</string>
+    <string name="skeuo_plan_1">Finish project report</string>
+    <string name="skeuo_plan_2">Call client</string>
+    <string name="skeuo_plan_3">Go for a walk</string>
+    <string name="skeuo_note">You got this!</string>
+    <string name="skeuo_rule">Real materials, lit from above: a light top edge, a dark bottom edge and a short shadow below. Press anything and it goes down, clicks and taps.</string>
+    <string name="mat_leather">Leather</string>
+    <string name="mat_paper">Paper</string>
+    <string name="mat_wood">Wood</string>
+    <string name="mat_metal">Metal</string>
+    <string name="mat_glass">Glass</string>
+    <string name="skeuo_call">Call</string>
+    <string name="skeuo_camera">Camera</string>
+    <string name="skeuo_input_desc">Analog switches, paper checkboxes, LED radio buttons, a metal fader, a rotary knob and a keypad.</string>
+    <string name="cap_knob">Rotary knob</string>
+    <string name="cap_keypad">Keypad</string>
+    <string name="skeuo_knob_value">Temperature: %1$d °C</string>
+    <string name="skeuo_knob_note">Turn it with a circular drag. Each step ticks; arrow keys and TalkBack set it too.</string>
+    <string name="skeuo_pin_hint">Enter a code</string>
+    <string name="skeuo_pin_done">Code entered</string>
+    <string name="skeuo_data_desc">Glass-tube progress, a gauge and a paper ledger.</string>
+    <string name="skeuo_battery">Battery</string>
+    <string name="skeuo_ledger">Ledger</string>
+    <string name="skeuo_layout_desc">Material panels, the stitched leather top bar and the bottom navigation.</string>
+    <string name="cap_materials">Materials</string>
+    <string name="skeuo_nav_note">The bar at the bottom of this screen is the real one: the current tab is pressed into the leather, turns gold and its green lamp lights.</string>
+    <string name="skeuo_feedback_desc">A paper dialog, a leather snackbar and a glass tube filling up.</string>
+    <string name="skeuo_theme_desc">Dark theme dims the desk and every material; text keeps 4.5:1 or more.</string>
+    <string name="skeuo_textures_note">Textures are made in code once and cached: the SDK ships no images.</string>
+</resources>

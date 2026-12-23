@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 02 Input views: Checkbox, RadioButton, Switch, Dropdown, SearchBar, Slider (+ the labelled field). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/sec_input"
+        style="@style/Showcase.Overline"
+        android:layout_marginTop="@dimen/section_gap"
+        android:text="@string/sec_input_overline" />
+
+    <TextView
+        style="@style/Showcase.H2"
+        android:text="@string/sec_input_title" />
+
+    <TextView
+        style="@style/Showcase.Body"
+        android:text="@string/sec_input_body" />
+
+    <!-- GlassTextField -->
+    <TextView
+        android:id="@+id/demo_field"
+        style="@style/Showcase.Api"
+        android:text="@string/api_field" />
+
+    <TextView
+        style="@style/Showcase.Caption"
+        android:text="@string/demo_field" />
+
+    <com.styleuikit.liquidglass.GlassCard
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/demo_gap"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <com.styleuikit.liquidglass.kit.GlassTextField
+            android:id="@+id/field_email"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/field_email_hint"
+            android:imeOptions="actionDone"
+            android:inputType="textEmailAddress"
+            app:lgHelperText="@string/field_email_helper"
+            app:lgLabel="@string/field_email_label" />
+
+        <com.styleuikit.liquidglass.kit.GlassButton
+            android:id="@+id/btn_check"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/btn_check"
+            app:lgVariant="glass" />
+    </com.styleuikit.liquidglass.GlassCard>
+
+    <!-- Checkbox -->
+    <TextView
+        android:id="@+id/demo_checkbox"
+        style="@style/Showcase.Api"
+        android:text="@string/api_checkbox" />
+
+    <TextView
+        style="@style/Showcase.Caption"
+        android:text="@string/demo_checkbox" />
+
+    <com.styleuikit.liquidglass.GlassCard
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/demo_gap"
+        android:orientation="vertical"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="4dp">
+
+        <com.styleuikit.liquidglass.kit.GlassCheckBox
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="@string/check_wifi" />
+
+        <com.styleuikit.liquidglass.kit.GlassCheckBox
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/check_notify" />
+
+        <com.styleuikit.liquidglass.kit.GlassCheckBox
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:enabled="false"
+            android:text="@string/check_beta" />
+    </com.styleuikit.liquidglass.GlassCard>
+
+    <!-- RadioButton -->
+    <TextView
+        android:id="@+id/demo_radio"
+        style="@style/Showcase.Api"
+        android:text="@string/api_radio" />
+
+    <TextView
+        style="@style/Showcase.Caption"
+        android:text="@string/demo_radio" />
+
+    <com.styleuikit.liquidglass.GlassCard
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/demo_gap"
+        android:orientation="vertical"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="4dp">
+
+        <RadioGroup
+            android:id="@+id/radio_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checkedButton="@+id/radio_balanced">
+
+            <com.styleuikit.liquidglass.kit.GlassRadioButton
+                android:id="@+id/radio_low"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/radio_low" />
+
+            <com.styleuikit.liquidglass.kit.GlassRadioButton
+                android:id="@+id/radio_balanced"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/radio_balanced" />
+
+            <com.styleuikit.liquidglass.kit.GlassRadioButton
+                android:id="@+id/radio_high"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/radio_high" />
+        </RadioGroup>
+    </com.styleuikit.liquidglass.GlassCard>
+
+    <!-- Switch -->
+    <TextView
+        android:id="@+id/demo_switch"
+        style="@style/Showcase.Api"
+        android:text="@string/api_switch" />
+
+    <TextView
+        style="@style/Showcase.Caption"
+        android:text="@string/demo_switch" />
+
+    <com.styleuikit.liquidglass.GlassCard
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/demo_gap"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="4dp">
+
+        <com.styleuikit.liquidglass.kit.GlassSwitch
+            android:id="@+id/switch_dark"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/switch_dark" />
+
+        <com.styleuikit.liquidglass.kit.GlassSwitch
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="@string/switch_sync" />
+
+        <com.styleuikit.liquidglass.kit.GlassSwitch
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:enabled="false"
+            android:text="@string/switch_disabled" />
+    </com.styleuikit.liquidglass.GlassCard>
+
+    <!-- Dropdown -->
+    <TextView
+        android:id="@+id/demo_dropdown"
+        style="@style/Showcase.Api"
+        android:text="@string/api_dropdown" />
+
+    <TextView
+        style="@style/Showcase.Caption"
+        android:text="@string/demo_dropdown" />
+
+    <com.styleuikit.liquidglass.kit.GlassDropdown
+        android:id="@+id/dropdown_city"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/demo_gap"
+        android:entries="@array/cities"
+        android:hint="@string/dropdown_hint" />
+
+    <com.styleuikit.liquidglass.kit.GlassTextView
+        android:id="@+id/dropdown_caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="6dp"
+        android:accessibilityLiveRegion="polite"
+        app:lgTextRole="caption" />
+
+    <!-- SearchBar -->
+    <TextView
+        android:id="@+id/demo_search"
+        style="@style/Showcase.Api"
+        android:text="@string/api_search" />
+
+    <TextView
+        style="@style/Showcase.Caption"
+        android:text="@string/demo_search" />
+
+    <com.styleuikit.liquidglass.kit.GlassSearchBar
+        android:id="@+id/search_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/demo_gap"
+        android:hint="@string/search_hint" />
+
+    <com.styleuikit.liquidglass.kit.GlassTextView
+        android:id="@+id/search_count"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="8dp"
+        android:accessibilityLiveRegion="polite"
+        app:lgTextRole="caption" />
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/search_results"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        app:chipSpacingHorizontal="8dp"
+        app:chipSpacingVertical="0dp" />
+
+    <!-- Slider -->
+    <TextView
+        android:id="@+id/demo_slider"
+        style="@style/Showcase.Api"
+        android:text="@string/api_slider" />
+
+    <TextView
+        style="@style/Showcase.Caption"
+        android:text="@string/demo_slider" />
+
+    <com.styleuikit.liquidglass.GlassCard
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/demo_gap"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.styleuikit.liquidglass.kit.GlassTextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/slider_volume"
+                app:lgTextRole="label" />
+
+            <com.styleuikit.liquidglass.kit.GlassTextView
+                android:id="@+id/slider_volume_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                app:lgTextRole="label"
+                app:lgMuted="true" />
+        </LinearLayout>
+
+        <com.styleuikit.liquidglass.kit.GlassSlider
+            android:id="@+id/slider_volume"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/slider_volume"
+            android:value="60"
+            android:valueFrom="0"
+            android:valueTo="100" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <com.styleuikit.liquidglass.kit.GlassTextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/slider_steps"
+                app:lgTextRole="label" />
+
+            <com.styleuikit.liquidglass.kit.GlassTextView
+                android:id="@+id/slider_steps_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                app:lgTextRole="label"
+                app:lgMuted="true" />
+        </LinearLayout>
+
+        <com.styleuikit.liquidglass.kit.GlassSlider
+            android:id="@+id/slider_steps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/slider_steps"
+            android:stepSize="10"
+            android:value="100"
+            android:valueFrom="80"
+            android:valueTo="140" />
+    </com.styleuikit.liquidglass.GlassCard>
+</LinearLayout>

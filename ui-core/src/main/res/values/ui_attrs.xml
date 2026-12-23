@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Attributes the base controls read in every style. Style modules add their own (flat*, neu*,
+      clay*, skeuo*) for looks; these carry behaviour and content, so they mean the same thing in
+      any style: app:uiValue is a slider's value whether the slider is flat or brushed metal.
+    -->
+
+    <declare-styleable name="UiToggle">
+        <attr name="android:checked" />
+        <attr name="android:text" />
+        <!-- A plain View ignores android:enabled (only TextView reads it), so the controls read it. -->
+        <attr name="android:enabled" />
+    </declare-styleable>
+
+    <declare-styleable name="UiSlider">
+        <attr name="uiValue" format="float" />
+        <attr name="uiValueFrom" format="float" />
+        <attr name="uiValueTo" format="float" />
+        <!-- 0 for a continuous slider. -->
+        <attr name="uiStepSize" format="float" />
+        <attr name="android:enabled" />
+    </declare-styleable>
+
+    <declare-styleable name="UiProgress">
+        <attr name="uiProgress" format="float" />
+        <attr name="uiProgressMax" format="float" />
+        <attr name="uiShape" format="enum">
+            <enum name="linear" value="0" />
+            <enum name="ring" value="1" />
+        </attr>
+        <!-- Ring only: draw the percentage in the middle. -->
+        <attr name="uiShowLabel" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="UiNavBar">
+        <attr name="uiMenu" format="reference" />
+        <attr name="uiSelected" format="integer" />
+    </declare-styleable>
+
+    <declare-styleable name="UiToolbar">
+        <attr name="uiTitle" format="string" />
+        <attr name="uiNavIcon" format="reference" />
+        <attr name="uiNavContentDescription" format="string" />
+    </declare-styleable>
+
+    <declare-styleable name="UiField">
+        <attr name="uiLabel" format="string" />
+        <attr name="uiHelper" format="string" />
+        <attr name="android:hint" />
+        <attr name="android:inputType" />
+        <attr name="android:text" />
+    </declare-styleable>
+
+    <declare-styleable name="UiSearchBar">
+        <attr name="android:hint" />
+        <!-- Show a voice button at the end. -->
+        <attr name="uiShowMic" format="boolean" />
+    </declare-styleable>
+</resources>

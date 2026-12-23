@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_title">UI Kit</string>
+    <string name="home_subtitle">Five design styles from one source. Open one to see and try all of its components.</string>
+    <string name="home_theme_dark">Switch to dark theme</string>
+    <string name="home_theme_light">Switch to light theme</string>
+    <string name="home_open">Open %1$s</string>
+    <plurals name="home_components">
+        <item quantity="one">%1$d component</item>
+        <item quantity="other">%1$d components</item>
+    </plurals>
+    <string name="home_ready">Ready</string>
+    <string name="home_coming">Coming next</string>
+    <string name="home_coming_desc">%1$s is not built yet.</string>
+    <string name="home_footer">Each style is its own SDK module. An app adds only the one it uses.</string>
+
+    <string name="style_liquid">Liquid Glass</string>
+    <string name="style_liquid_desc">Clear, blurred glass that shows the page behind it.</string>
+    <string name="style_flat">Flat Design</string>
+    <string name="style_flat_desc">Solid colours, clean shapes and no shadows.</string>
+    <string name="style_neu">Neumorphism</string>
+    <string name="style_neu_desc">Soft raised and pressed-in shapes on one surface colour.</string>
+    <string name="style_clay">Claymorphism</string>
+    <string name="style_clay_desc">Puffy, playful 3D shapes in pastel colours.</string>
+    <string name="style_skeuo">Skeuomorphism</string>
+    <string name="style_skeuo_desc">Real materials: leather, paper, wood, metal and glass.</string>
+</resources>

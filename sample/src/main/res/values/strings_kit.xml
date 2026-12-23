@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings for the UI-kit sections (01-07). The original glass demos keep theirs in strings.xml. -->
+<resources>
+    <string name="status_count">%1$d components</string>
+    <string name="group_basic">Basic views</string>
+    <string name="group_input">Input views</string>
+    <string name="group_layout">Layout views</string>
+    <string name="group_feedback">Dialogs and feedback</string>
+    <string name="group_data">Data views</string>
+    <string name="group_pickers">Pickers</string>
+    <string name="group_theme">Theme</string>
+    <string name="group_extras">Liquid glass extras</string>
+
+    <!-- 01 Basic -->
+    <string name="sec_basic_overline">01 · Basic views</string>
+    <string name="sec_basic_title">The building blocks</string>
+    <string name="sec_basic_body">Text, fields, buttons, images, icons and dividers. Each reads its colours from the theme, so the same screen works in light and dark.</string>
+    <string name="api_text">TextView · GlassTextView</string>
+    <string name="demo_text">Six type roles. One choice sets size, weight and line height together.</string>
+    <string name="text_sample_title">Morning summary</string>
+    <string name="text_sample_body">Three meetings, one delivery and a free evening. Tap any item to see the details.</string>
+    <string name="text_sample_caption">Updated 2 min ago</string>
+    <string name="api_edit">EditText · GlassEditText</string>
+    <string name="demo_edit">A frosted field whose rim turns to the accent colour while you type.</string>
+    <string name="edit_hint">Write a note…</string>
+    <string name="api_button">Button · GlassButton</string>
+    <string name="demo_button">Primary, glass, outline, text and danger, all 48dp pills. Tap Save to see the loading state.</string>
+    <string name="btn_continue">Continue</string>
+    <string name="btn_share">Share</string>
+    <string name="btn_details">Details</string>
+    <string name="btn_skip">Skip</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_disabled">Disabled</string>
+    <string name="saved">Saved</string>
+    <string name="tapped">%1$s tapped</string>
+    <string name="api_fab">FAB · GlassFab, GlassFabMenu</string>
+    <string name="demo_fab">A floating action button on accent glass, in normal and mini size, lifted by a soft shadow.</string>
+    <string name="fab_menu_hint">GlassFabMenu: tap the plus and three actions rise over the screen. Press and hold any glass button to feel it sink and glow.</string>
+    <string name="fab_normal_label">Normal · 56dp</string>
+    <string name="fab_mini_label">Mini · 48dp</string>
+    <string name="fab_row_photos">Holiday photos</string>
+    <string name="fab_row_photos_sub">42 photos · today</string>
+    <string name="fab_row_receipts">Receipts</string>
+    <string name="fab_row_receipts_sub">3 files · yesterday</string>
+    <string name="fab_row_notes">Meeting notes</string>
+    <string name="fab_row_notes_sub">Edited 2 hours ago</string>
+    <string name="fab_create">Create</string>
+    <string name="fab_edit">Edit</string>
+    <string name="fab_photo">Take photo</string>
+    <string name="fab_image">Add image</string>
+    <string name="fab_file">Add file</string>
+    <string name="api_image">ImageView · GlassImageView</string>
+    <string name="demo_image">A rounded or circular crop with the same hairline rim as the glass.</string>
+    <string name="cd_image_day">Hills at midday</string>
+    <string name="cd_image_night">Hills at night</string>
+    <string name="image_circle_label">Circle</string>
+    <string name="api_icon">Icon · GlassIcon</string>
+    <string name="demo_icon">Three sizes and three tones. The full set of 45 icons is under Theme.</string>
+    <string name="icon_small">Small · 20dp</string>
+    <string name="icon_medium">Medium · 24dp</string>
+    <string name="icon_large">Large · 32dp</string>
+    <string name="api_divider">Divider · GlassDivider</string>
+    <string name="demo_divider">A hairline in the rim colour: full width, inset, or vertical.</string>
+    <string name="divider_row_full">Full-width divider below</string>
+    <string name="divider_row_inset">Inset divider below</string>
+    <string name="divider_left">Left</string>
+    <string name="divider_right">Right</string>
+
+    <!-- 02 Input -->
+    <string name="sec_input_overline">02 · Input views</string>
+    <string name="sec_input_title">Ask, choose, adjust</string>
+    <string name="sec_input_body">Every control is at least 48dp tall, labels stay visible while typing, and errors say how to fix them.</string>
+    <string name="api_field">Text field · GlassTextField</string>
+    <string name="demo_field">A visible label, helper text, and an error that screen readers announce. Try Check with a wrong email.</string>
+    <string name="field_email_label">Email</string>
+    <string name="field_email_hint">name@example.com</string>
+    <string name="field_email_helper">Used only to sign you in.</string>
+    <string name="field_email_error">Enter an email like name@example.com.</string>
+    <string name="btn_check">Check</string>
+    <string name="field_ok">That email looks right</string>
+    <string name="api_checkbox">Checkbox · GlassCheckBox</string>
+    <string name="demo_checkbox">Accent colour when checked. An option that is not available stays visible and says why.</string>
+    <string name="check_wifi">Download on Wi-Fi only</string>
+    <string name="check_notify">Notify me about replies</string>
+    <string name="check_beta">Beta features (not on this plan)</string>
+    <string name="api_radio">RadioButton · GlassRadioButton</string>
+    <string name="demo_radio">One choice from a short list, grouped in a RadioGroup.</string>
+    <string name="radio_low">Data saver</string>
+    <string name="radio_balanced">Balanced</string>
+    <string name="radio_high">Best quality</string>
+    <string name="api_switch">Switch · GlassSwitch</string>
+    <string name="demo_switch">An on/off setting that applies at once. The first one really switches the theme.</string>
+    <string name="switch_dark">Dark theme</string>
+    <string name="switch_sync">Auto-sync</string>
+    <string name="switch_disabled">Location (turned off by admin)</string>
+    <string name="api_dropdown">Dropdown · GlassDropdown</string>
+    <string name="demo_dropdown">One choice that opens a glass list with the current pick checked.</string>
+    <string name="dropdown_hint">Choose a city</string>
+    <string name="dropdown_selected">Selected: %1$s</string>
+    <string name="dropdown_none">Nothing chosen yet</string>
+    <string-array name="cities">
+        <item>Ahmedabad</item>
+        <item>Bengaluru</item>
+        <item>Delhi</item>
+        <item>Mumbai</item>
+        <item>Pune</item>
+    </string-array>
+    <string name="api_search">SearchBar · GlassSearchBar</string>
+    <string name="demo_search">Real frosted glass. Type to filter the list below.</string>
+    <string name="search_hint">Search fruits</string>
+    <plurals name="search_results">
+        <item quantity="one">%d result</item>
+        <item quantity="other">%d results</item>
+    </plurals>
+    <string-array name="fruits">
+        <item>Apple</item>
+        <item>Apricot</item>
+        <item>Banana</item>
+        <item>Blueberry</item>
+        <item>Cherry</item>
+        <item>Grape</item>
+        <item>Guava</item>
+        <item>Mango</item>
+        <item>Orange</item>
+        <item>Papaya</item>
+        <item>Peach</item>
+        <item>Pear</item>
+        <item>Pineapple</item>
+        <item>Pomegranate</item>
+        <item>Strawberry</item>
+        <item>Watermelon</item>
+    </string-array>
+    <string name="api_slider">Slider · GlassSlider</string>
+    <string name="demo_slider">Continuous or in steps. Drag the knob to see the value label.</string>
+    <string name="slider_volume">Volume</string>
+    <string name="slider_steps">Text size</string>
+    <string name="slider_percent">%1$d%%</string>
+
+    <!-- 03 Layout -->
+    <string name="sec_layout_overline">03 · Layout views</string>
+    <string name="sec_layout_title">Structure for a screen</string>
+    <string name="sec_layout_body">Bars, cards, stacks and grids, then bottom navigation and tabs.</string>
+    <string name="api_toolbar">Toolbar · GlassToolbar</string>
+    <string name="demo_toolbar">Navigation button, title, subtitle and actions on real frosted glass.</string>
+    <string name="toolbar_title">Inbox</string>
+    <string name="toolbar_subtitle">3 unread</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_search">Search</string>
+    <string name="cd_more">More options</string>
+    <string name="api_card">CardView · GlassCard</string>
+    <string name="demo_card">A frosted card. Radius, tint and rim are theme tokens.</string>
+    <string name="card_name">Aarav Shah</string>
+    <string name="card_role">Product designer · Ahmedabad</string>
+    <string name="card_follow">Follow</string>
+    <string name="card_following">Following</string>
+    <string name="api_stack">Linear Layout · GlassStack</string>
+    <string name="demo_stack">A LinearLayout with one even gap between children, instead of a margin on each.</string>
+    <string name="stack_step_1">Create an account</string>
+    <string name="stack_step_1_sub">Step 1 of 3</string>
+    <string name="stack_step_2">Verify your email</string>
+    <string name="stack_step_2_sub">Step 2 of 3</string>
+    <string name="stack_step_3">Invite your team</string>
+    <string name="stack_step_3_sub">Step 3 of 3</string>
+    <string name="api_grid">Grid Layout · GlassGrid</string>
+    <string name="demo_grid">Equal columns with one gap. Each row grows to its tallest cell.</string>
+    <string name="grid_cell">%1$d</string>
+    <string name="grid_taller">This cell is taller, so its row grows</string>
+
+    <!-- 04 Feedback -->
+    <string name="sec_feedback_overline">04 · Dialogs and feedback</string>
+    <string name="sec_feedback_title">Tell people what happened</string>
+    <string name="sec_feedback_body">On Android 12 and later, dialogs and sheets blur the screen behind them. Messages close by themselves.</string>
+    <string name="api_dialog">Alert Dialog · GlassDialog</string>
+    <string name="demo_dialog">Icon, title, message and up to two actions. Only a destructive action is red.</string>
+    <string name="btn_alert">Show alert</string>
+    <string name="btn_alert_delete">Delete…</string>
+    <string name="dialog_info_title">Turn on backup?</string>
+    <string name="dialog_info_message">Photos are copied to the cloud over Wi-Fi. You can change this later in Settings.</string>
+    <string name="dialog_turn_on">Turn on</string>
+    <string name="dialog_not_now">Not now</string>
+    <string name="backup_on">Backup turned on</string>
+    <string name="dialog_delete_title">Delete 3 recordings?</string>
+    <string name="dialog_delete_message">They are removed from this phone and from the cloud. This cannot be undone.</string>
+    <string name="dialog_cancel">Cancel</string>
+    <string name="deleted">3 recordings deleted</string>
+    <string name="api_sheet">Bottom Sheet · GlassBottomSheet</string>
+    <string name="demo_sheet">A modal sheet with a drag handle. Swipe down, press back or tap outside to close it.</string>
+    <string name="btn_sheet">Open sheet</string>
+    <string name="sheet_title">Share to</string>
+    <string name="sheet_copy">Copy link</string>
+    <string name="sheet_copy_sub">Anyone with the link can view</string>
+    <string name="sheet_email">Email</string>
+    <string name="sheet_email_sub">Send as an attachment</string>
+    <string name="sheet_files">Save to files</string>
+    <string name="sheet_files_sub">Keep a copy on this phone</string>
+    <string name="api_toast">Toast · GlassToast</string>
+    <string name="demo_toast">A short message that needs no action. It floats above the bottom bar and leaves by itself.</string>
+    <string name="btn_toast">Show toast</string>
+    <string name="toast_text">Settings saved</string>
+    <string name="api_snackbar">Snackbar · GlassSnackbar</string>
+    <string name="demo_snackbar">A message with one action, usually Undo.</string>
+    <string name="btn_snackbar">Archive message</string>
+    <string name="archived">Message archived</string>
+    <string name="undo">Undo</string>
+    <string name="restored">Message restored</string>
+    <string name="api_progress">Progress Bar · GlassLinearProgress, GlassCircularProgress</string>
+    <string name="demo_progress">Determinate when the length of the work is known, indeterminate when it is not.</string>
+    <string name="progress_determinate">determinate</string>
+    <string name="progress_indeterminate">Indeterminate</string>
+    <string name="btn_progress">Run upload</string>
+    <string name="progress_idle">Upload · ready</string>
+    <string name="progress_running">Uploading · %1$d%%</string>
+    <string name="progress_done">Upload complete</string>
+    <string name="api_loading">Loading Dialog · GlassLoadingDialog</string>
+    <string name="demo_loading">For work that blocks the screen. Where people can keep working, use the inline progress above instead.</string>
+    <string name="btn_loading">Sync now</string>
+    <string name="loading_text">Syncing your library…</string>
+    <string name="synced">Library synced</string>
+
+    <!-- 05 Data -->
+    <string name="sec_data_overline">05 · Data views</string>
+    <string name="sec_data_title">Show collections</string>
+    <string name="sec_data_body">Lists and grids, plus the small pieces around them: chips, badges and the empty state.</string>
+    <string name="api_recycler">RecyclerView · GlassSpacingDecoration</string>
+    <string name="demo_recycler">A horizontal RecyclerView of grid items, spaced by the kit\'s item decoration. Swipe it.</string>
+    <string-array name="recent_titles">
+        <item>Q4 report</item>
+        <item>Site photos</item>
+        <item>Pitch deck</item>
+        <item>Voice memo</item>
+        <item>Invoices</item>
+        <item>Floor plan</item>
+        <item>Team call</item>
+        <item>Brand kit</item>
+    </string-array>
+    <string-array name="recent_subtitles">
+        <item>PDF · 2.4 MB</item>
+        <item>36 photos</item>
+        <item>Slides · 18 pages</item>
+        <item>Audio · 4:12</item>
+        <item>12 files</item>
+        <item>Image · 3.1 MB</item>
+        <item>Video · 28 min</item>
+        <item>Folder · 9 files</item>
+    </string-array>
+    <string name="api_list_item">List Item · GlassListItem</string>
+    <string name="demo_list_item">Icon, title, subtitle, then trailing text, a badge or a switch, and a chevron.</string>
+    <string name="list_wifi">Wi-Fi</string>
+    <string name="list_wifi_sub">Home-5G</string>
+    <string name="list_on">On</string>
+    <string name="list_notifications">Notifications</string>
+    <string name="list_notifications_sub">Replies and mentions</string>
+    <string name="list_backup">Backup</string>
+    <string name="list_backup_sub">Last backup 2 h ago</string>
+    <string name="api_grid_item">Grid Item · GlassGridItem</string>
+    <string name="demo_grid_item">A frosted tile with an icon, a title and a supporting line.</string>
+    <string name="grid_photos">Photos</string>
+    <string name="grid_photos_sub">1,284 items</string>
+    <string name="grid_music">Music</string>
+    <string name="grid_music_sub">312 songs</string>
+    <string name="grid_files">Files</string>
+    <string name="grid_files_sub">86 documents</string>
+    <string name="grid_shared">Shared</string>
+    <string name="grid_shared_sub">12 people</string>
+    <string name="api_chip">Chip · GlassChip</string>
+    <string name="demo_chip">Filter chips for a single choice, and tag chips you can remove.</string>
+    <string-array name="chip_filters">
+        <item>All</item>
+        <item>Photos</item>
+        <item>Videos</item>
+        <item>Documents</item>
+    </string-array>
+    <string-array name="chip_tags">
+        <item>design</item>
+        <item>android</item>
+        <item>glass</item>
+        <item>ui-kit</item>
+    </string-array>
+    <string name="chip_showing">Showing: %1$s</string>
+    <string name="chip_removed">Removed tag “%1$s”</string>
+    <string name="api_badge">Badge · GlassBadge</string>
+    <string name="demo_badge">A count, a dot or a short label, in four tones. Counts over 99 show as 99+.</string>
+    <string name="badge_new">NEW</string>
+    <string name="badge_beta">BETA</string>
+    <string name="cd_bell_badge">Notifications, 3 new</string>
+    <string name="cd_badge_dot">Online</string>
+    <string name="api_empty">Empty State · GlassEmptyState</string>
+    <string name="demo_empty">What to show instead of a blank screen, with the action that fixes it.</string>
+    <string name="empty_title">No messages yet</string>
+    <string name="empty_message">When someone writes to you, it shows up here.</string>
+    <string name="empty_action">Start a conversation</string>
+
+    <!-- 06 Pickers -->
+    <string name="sec_pickers_overline">06 · Pickers</string>
+    <string name="sec_pickers_title">Dates, times, colours, files</string>
+    <string name="sec_pickers_body">Date and time use Material\'s own pickers in the kit\'s accent colour. Colour and file are the kit\'s own.</string>
+    <string name="api_pickers">Date · Time · Color · File · GlassPickers</string>
+    <string name="demo_pickers">Tap a row to open its picker; the row then shows what you chose.</string>
+    <string name="picker_date">Date Picker</string>
+    <string name="picker_date_kind">Calendar, with typing built in</string>
+    <string name="picker_date_title">Pick a delivery date</string>
+    <string name="picker_time">Time Picker</string>
+    <string name="picker_time_kind">Follows the phone\'s 12/24-hour setting</string>
+    <string name="picker_time_title">Pick a reminder time</string>
+    <string name="picker_color">Color Picker</string>
+    <string name="picker_color_kind">Palette in a glass dialog</string>
+    <string name="picker_color_title">Pick a label colour</string>
+    <string name="picker_file">File Picker</string>
+    <string name="picker_file_kind">System picker, no storage permission</string>
+    <string name="picker_file_size">%1$s · %2$s</string>
+    <string name="api_color_inline">Inline · GlassColorPicker</string>
+    <string name="demo_color_inline">The same palette placed straight in a layout. The chosen colour gets a ring and a check.</string>
+
+    <!-- 07 Theme -->
+    <string name="sec_theme_overline">07 · Theme</string>
+    <string name="sec_theme_title">One theme, every component</string>
+    <string name="sec_theme_body">Colours, type, shapes, spacing and icons are all tokens. Change one and every component follows, in light and dark.</string>
+    <string name="api_light_dark">Light / Dark theme</string>
+    <string name="demo_light_dark">The page reloads and every component reads its tokens again.</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="api_typography">Typography · GlassTextView.Role</string>
+    <string name="demo_typography">One type scale for the whole app.</string>
+    <string name="type_row">%1$s · %2$dsp</string>
+    <string name="api_shapes">Shapes / Radius</string>
+    <string name="api_depth">Depth · app:glassElevation</string>
+    <string name="demo_depth">How far a pane floats over the page. The shadow falls only outside the glass, never through it.</string>
+    <string name="depth_flat">Flat</string>
+    <string name="depth_low">4dp</string>
+    <string name="depth_high">12dp</string>
+    <string name="demo_shapes">Corner radius tokens, from small controls to the pill.</string>
+    <string name="shape_pill">pill</string>
+    <string name="api_spacing">Spacing · lg_space_*</string>
+    <string name="demo_spacing">A 4/8dp rhythm for every gap and padding.</string>
+    <string name="api_icons">Icons · GlassIcons (%1$d)</string>
+    <string name="demo_icons">One set: 24dp grid, 2dp round strokes, tinted by the theme.</string>
+
+    <!-- Bottom bar -->
+    <string name="nav_basics">Basics</string>
+    <string name="nav_layout">Layout</string>
+    <string name="nav_feedback">Feedback</string>
+    <string name="nav_data">Data</string>
+    <string name="nav_theme">Theme</string>
+</resources>

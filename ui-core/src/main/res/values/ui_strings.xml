@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_navigate_up">Back</string>
+    <string name="ui_search_hint">Search</string>
+    <string name="ui_voice_search">Voice search</string>
+    <string name="ui_close">Close</string>
+</resources>

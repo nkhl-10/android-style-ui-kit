@@ -1,0 +1,850 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Screen 2 for the Flat Design SDK: every flat component, in the order every style screen uses. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <com.styleuikit.flat.FlatToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:uiNavIcon="@drawable/ui_ic_arrow_left"
+            app:uiTitle="@string/style_flat" />
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/scroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false">
+
+            <LinearLayout
+                android:id="@+id/content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="96dp">
+
+                <!-- ===== Example screen ===== -->
+                <TextView
+                    android:id="@+id/sec_example"
+                    style="@style/Screen.SectionTitle"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/sec_example"
+                    android:textColor="@color/flat_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/sec_example_desc"
+                    android:textColor="@color/flat_muted" />
+
+                <com.styleuikit.flat.FlatCard
+                    android:id="@+id/hero"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="20dp"
+                    app:flatColor="@color/flat_primary">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/hero_title"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/flat_on_primary"
+                                android:textSize="22sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="@string/ex_welcome_sub"
+                                android:textColor="@color/flat_on_primary"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+
+                        <com.styleuikit.flat.FlatIconButton
+                            android:id="@+id/hero_go"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:contentDescription="@string/ex_open"
+                            app:flatColor="@color/flat_on_primary"
+                            app:flatIcon="@drawable/ui_ic_chevron_right" />
+                    </LinearLayout>
+                </com.styleuikit.flat.FlatCard>
+
+                <LinearLayout
+                    android:id="@+id/quick_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:orientation="horizontal" />
+
+                <com.styleuikit.flat.FlatCard
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/ex_progress"
+                                android:textColor="@color/flat_ink"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="75%"
+                                android:textColor="@color/flat_primary_ink"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                tools:ignore="HardcodedText" />
+                        </LinearLayout>
+
+                        <com.styleuikit.flat.FlatProgress
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            app:uiProgress="75" />
+                    </LinearLayout>
+                </com.styleuikit.flat.FlatCard>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/ex_quick"
+                        android:textColor="@color/flat_ink"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <com.styleuikit.flat.FlatButton
+                        android:id="@+id/see_all"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ex_see_all"
+                        app:flatVariant="text" />
+                </LinearLayout>
+
+                <com.styleuikit.flat.FlatCard
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="4dp">
+
+                    <LinearLayout
+                        android:id="@+id/quick_list"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <com.styleuikit.flat.FlatListItem
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:flatColor="@color/flat_blue"
+                            app:flatIcon="@drawable/ui_ic_bell"
+                            app:flatShowDivider="true"
+                            app:flatTitle="@string/ex_notifications" />
+
+                        <com.styleuikit.flat.FlatListItem
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:flatColor="@color/flat_green"
+                            app:flatIcon="@drawable/ui_ic_calendar"
+                            app:flatShowDivider="true"
+                            app:flatTitle="@string/ex_calendar" />
+
+                        <com.styleuikit.flat.FlatListItem
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:flatColor="@color/flat_purple"
+                            app:flatIcon="@drawable/ui_ic_star"
+                            app:flatTitle="@string/ex_favorites" />
+                    </LinearLayout>
+                </com.styleuikit.flat.FlatCard>
+
+                <!-- ===== Basic ===== -->
+                <TextView
+                    android:id="@+id/sec_basic"
+                    style="@style/Screen.SectionTitle"
+                    android:text="@string/sec_basic"
+                    android:textColor="@color/flat_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/sec_basic_desc"
+                    android:textColor="@color/flat_muted" />
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:layout_marginTop="0dp"
+                    android:text="@string/cap_buttons"
+                    android:textColor="@color/flat_muted" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <com.styleuikit.flat.FlatButton
+                        android:id="@+id/btn_filled"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/act_button" />
+
+                    <com.styleuikit.flat.FlatButton
+                        android:id="@+id/btn_outline"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:text="@string/act_outline"
+                        app:flatVariant="outline" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <com.styleuikit.flat.FlatButton
+                        android:id="@+id/btn_play"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:drawableStart="@drawable/ui_ic_play"
+                        android:text="@string/act_play"
+                        app:flatColor="@color/flat_green" />
+
+                    <com.styleuikit.flat.FlatButton
+                        android:id="@+id/btn_text"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:text="@string/act_text"
+                        app:flatVariant="text" />
+                </LinearLayout>
+
+                <com.styleuikit.flat.FlatButton
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:enabled="false"
+                    android:text="@string/act_disabled" />
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_icon_buttons"
+                    android:textColor="@color/flat_muted" />
+
+                <LinearLayout
+                    android:id="@+id/icon_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <com.styleuikit.flat.FlatIconButton
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:contentDescription="@string/ex_home"
+                        app:flatColor="@color/flat_blue"
+                        app:flatIcon="@drawable/ui_ic_home" />
+
+                    <com.styleuikit.flat.FlatIconButton
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_marginStart="16dp"
+                        android:contentDescription="@string/nav_search"
+                        app:flatColor="@color/flat_green"
+                        app:flatIcon="@drawable/ui_ic_search" />
+
+                    <com.styleuikit.flat.FlatIconButton
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_marginStart="16dp"
+                        android:contentDescription="@string/ex_like"
+                        app:flatColor="@color/flat_red"
+                        app:flatIcon="@drawable/ui_ic_heart" />
+
+                    <com.styleuikit.flat.FlatIconButton
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_marginStart="16dp"
+                        android:contentDescription="@string/ex_settings"
+                        app:flatColor="@color/flat_orange"
+                        app:flatIcon="@drawable/ui_ic_settings" />
+
+                    <com.styleuikit.flat.FlatIconButton
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_marginStart="16dp"
+                        android:contentDescription="@string/ex_settings"
+                        app:flatIcon="@drawable/ui_ic_more"
+                        app:flatPlain="true" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_fab"
+                    android:textColor="@color/flat_muted" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/flat_fab_note"
+                    android:textColor="@color/flat_ink"
+                    android:textSize="14sp" />
+
+                <!-- ===== Input ===== -->
+                <TextView
+                    android:id="@+id/sec_input"
+                    style="@style/Screen.SectionTitle"
+                    android:text="@string/sec_input"
+                    android:textColor="@color/flat_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/sec_input_desc"
+                    android:textColor="@color/flat_muted" />
+
+                <com.styleuikit.flat.FlatSearchBar
+                    android:id="@+id/search"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:uiShowMic="true" />
+
+                <com.styleuikit.flat.FlatTextField
+                    android:id="@+id/email"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:hint="@string/scr_field_email_hint"
+                    android:inputType="textEmailAddress"
+                    app:uiHelper="@string/field_email_help"
+                    app:uiLabel="@string/field_email" />
+
+                <com.styleuikit.flat.FlatButton
+                    android:id="@+id/email_check"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/act_check"
+                    app:flatVariant="outline" />
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_toggles"
+                    android:textColor="@color/flat_muted" />
+
+                <com.styleuikit.flat.FlatCard
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="8dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <com.styleuikit.flat.FlatSwitch
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:checked="true"
+                            android:text="@string/toggle_wifi" />
+
+                        <com.styleuikit.flat.FlatSwitch
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/toggle_updates" />
+
+                        <com.styleuikit.flat.FlatCheckbox
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:checked="true"
+                            android:text="@string/toggle_terms" />
+
+                        <com.styleuikit.flat.FlatCheckbox
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/toggle_news" />
+
+                        <com.styleuikit.flat.FlatCheckbox
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:enabled="false"
+                            android:text="@string/act_disabled" />
+
+                        <com.styleuikit.flat.FlatRadio
+                            android:id="@+id/radio_daily"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:checked="true"
+                            android:text="@string/radio_daily" />
+
+                        <com.styleuikit.flat.FlatRadio
+                            android:id="@+id/radio_weekly"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/radio_weekly" />
+
+                        <com.styleuikit.flat.FlatRadio
+                            android:id="@+id/radio_never"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/radio_never" />
+                    </LinearLayout>
+                </com.styleuikit.flat.FlatCard>
+
+                <TextView
+                    android:id="@+id/slider_label"
+                    style="@style/Screen.Caption"
+                    android:textColor="@color/flat_muted" />
+
+                <com.styleuikit.flat.FlatSlider
+                    android:id="@+id/slider"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/cap_slider"
+                    app:uiStepSize="5"
+                    app:uiValue="40" />
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_chips"
+                    android:textColor="@color/flat_muted" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <com.styleuikit.flat.FlatChip
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="@string/chip_all" />
+
+                    <com.styleuikit.flat.FlatChip
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/chip_new"
+                        app:flatColor="@color/flat_green" />
+
+                    <com.styleuikit.flat.FlatChip
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:checked="true"
+                        android:text="@string/chip_pro"
+                        app:flatColor="@color/flat_orange" />
+
+                    <com.styleuikit.flat.FlatChip
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/chip_free"
+                        app:flatColor="@color/flat_purple" />
+                </LinearLayout>
+
+                <!-- ===== Data ===== -->
+                <TextView
+                    android:id="@+id/sec_data"
+                    style="@style/Screen.SectionTitle"
+                    android:text="@string/sec_data"
+                    android:textColor="@color/flat_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/sec_data_desc"
+                    android:textColor="@color/flat_muted" />
+
+                <com.styleuikit.flat.FlatCard
+                    android:id="@+id/card_nature"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="12dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="72dp"
+                            android:layout_height="56dp"
+                            android:background="@drawable/bg_flat_thumb"
+                            android:importantForAccessibility="no"
+                            android:scaleType="center"
+                            android:src="@drawable/ui_ic_image"
+                            app:tint="@color/flat_on_primary" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/card_nature"
+                                android:textColor="@color/flat_ink"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/card_nature_sub"
+                                android:textColor="@color/flat_muted"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ui_ic_chevron_right"
+                            app:tint="@color/flat_muted" />
+                    </LinearLayout>
+                </com.styleuikit.flat.FlatCard>
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_list"
+                    android:textColor="@color/flat_muted" />
+
+                <com.styleuikit.flat.FlatCard
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="4dp"
+                    app:flatOutlined="true">
+
+                    <LinearLayout
+                        android:id="@+id/data_list"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <com.styleuikit.flat.FlatListItem
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:flatColor="@color/flat_blue"
+                            app:flatIcon="@drawable/ui_ic_user"
+                            app:flatShowDivider="true"
+                            app:flatSubtitle="@string/row_person_sub"
+                            app:flatTitle="@string/row_person" />
+
+                        <com.styleuikit.flat.FlatListItem
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:flatColor="@color/flat_green"
+                            app:flatIcon="@drawable/ui_ic_phone"
+                            app:flatShowDivider="true"
+                            app:flatSubtitle="@string/row_support_sub"
+                            app:flatTitle="@string/row_support" />
+
+                        <com.styleuikit.flat.FlatListItem
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:flatColor="@color/flat_slate"
+                            app:flatIcon="@drawable/ui_ic_file"
+                            app:flatSubtitle="@string/row_storage_sub"
+                            app:flatTitle="@string/row_storage" />
+                    </LinearLayout>
+                </com.styleuikit.flat.FlatCard>
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_progress"
+                    android:textColor="@color/flat_muted" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.styleuikit.flat.FlatProgress
+                        android:id="@+id/progress_bar"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        app:uiProgress="75" />
+
+                    <com.styleuikit.flat.FlatProgress
+                        android:id="@+id/progress_ring"
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:layout_marginStart="24dp"
+                        app:uiProgress="60"
+                        app:uiShape="ring" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_badges"
+                    android:textColor="@color/flat_muted" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:layout_width="56dp"
+                        android:layout_height="56dp">
+
+                        <com.styleuikit.flat.FlatIconButton
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:layout_gravity="bottom|start"
+                            android:contentDescription="@string/badge_bell"
+                            app:flatColor="@color/flat_blue"
+                            app:flatIcon="@drawable/ui_ic_bell" />
+
+                        <com.styleuikit.flat.FlatBadge
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="top|end"
+                            app:flatCount="120" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:layout_marginStart="24dp">
+
+                        <com.styleuikit.flat.FlatIconButton
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:layout_gravity="bottom|start"
+                            android:contentDescription="@string/badge_mail"
+                            app:flatColor="@color/flat_purple"
+                            app:flatIcon="@drawable/ui_ic_mail" />
+
+                        <com.styleuikit.flat.FlatBadge
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="top|end"
+                            app:flatCount="3" />
+                    </FrameLayout>
+                </LinearLayout>
+
+                <!-- ===== Layout ===== -->
+                <TextView
+                    android:id="@+id/sec_layout"
+                    style="@style/Screen.SectionTitle"
+                    android:text="@string/sec_layout"
+                    android:textColor="@color/flat_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/sec_layout_desc"
+                    android:textColor="@color/flat_muted" />
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:layout_marginTop="0dp"
+                    android:text="@string/cap_toolbar"
+                    android:textColor="@color/flat_muted" />
+
+                <com.styleuikit.flat.FlatToolbar
+                    android:id="@+id/demo_bar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_flat_outline"
+                    app:flatOnPrimary="false"
+                    app:uiTitle="@string/flat_bar_surface" />
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/flat_layout_blocks"
+                    android:textColor="@color/flat_muted" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:text="@string/flat_layout_blocks_desc"
+                    android:textColor="@color/flat_ink"
+                    android:textSize="14sp" />
+
+                <GridLayout
+                    android:id="@+id/blocks"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:columnCount="3"
+                    android:useDefaultMargins="false" />
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_bottom_nav"
+                    android:textColor="@color/flat_muted" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/screen_nav_note"
+                    android:textColor="@color/flat_ink"
+                    android:textSize="14sp" />
+
+                <!-- ===== Feedback ===== -->
+                <TextView
+                    android:id="@+id/sec_feedback"
+                    style="@style/Screen.SectionTitle"
+                    android:text="@string/sec_feedback"
+                    android:textColor="@color/flat_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/sec_feedback_desc"
+                    android:textColor="@color/flat_muted" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <com.styleuikit.flat.FlatButton
+                        android:id="@+id/show_dialog"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/act_show_dialog"
+                        app:flatVariant="outline" />
+
+                    <com.styleuikit.flat.FlatButton
+                        android:id="@+id/show_snackbar"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:text="@string/act_show_snackbar"
+                        app:flatVariant="outline" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_loading"
+                    android:textColor="@color/flat_muted" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.styleuikit.flat.FlatButton
+                        android:id="@+id/upload"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:drawableStart="@drawable/ui_ic_refresh"
+                        android:text="@string/act_upload" />
+
+                    <com.styleuikit.flat.FlatProgress
+                        android:id="@+id/upload_progress"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1" />
+                </LinearLayout>
+
+                <!-- ===== Theme ===== -->
+                <TextView
+                    android:id="@+id/sec_theme"
+                    style="@style/Screen.SectionTitle"
+                    android:text="@string/sec_theme"
+                    android:textColor="@color/flat_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/sec_theme_desc"
+                    android:textColor="@color/flat_muted" />
+
+                <com.styleuikit.flat.FlatCard
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="4dp">
+
+                    <com.styleuikit.flat.FlatSwitch
+                        android:id="@+id/dark_switch"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/theme_toggle_label" />
+                </com.styleuikit.flat.FlatCard>
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_palette"
+                    android:textColor="@color/flat_muted" />
+
+                <LinearLayout
+                    android:id="@+id/palette"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <com.styleuikit.flat.FlatBottomNav
+            android:id="@+id/bottom_nav"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:uiMenu="@menu/screen_nav" />
+    </LinearLayout>
+
+    <com.styleuikit.flat.FlatFab
+        android:id="@+id/fab"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="20dp"
+        android:contentDescription="@string/act_new" />
+</FrameLayout>

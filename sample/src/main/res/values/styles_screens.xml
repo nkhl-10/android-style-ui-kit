@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Text styles shared by the per-style showcase screens. Colours are left to each screen, which
+      sets its own style's ink, so the same structure reads correctly in every style.
+    -->
+    <style name="Screen" />
+
+    <style name="Screen.SectionTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">32dp</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Screen.SectionDesc">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:layout_marginBottom">12dp</item>
+        <item name="android:lineSpacingMultiplier">1.2</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- A small caption naming the component under it. -->
+    <style name="Screen.Caption">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">16dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.04</item>
+    </style>
+
+    <!-- The label under an icon in a row of quick actions. -->
+    <style name="Screen.IconLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="Theme.Flat" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/flat_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="colorPrimary">@color/flat_primary</item>
+    </style>
+
+    <style name="Theme.Neu" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/neu_surface</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="colorPrimary">@color/neu_accent</item>
+    </style>
+
+    <style name="Theme.Clay" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/clay_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="colorPrimary">@color/clay_accent</item>
+    </style>
+
+    <style name="Theme.Skeuo" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/skeuo_page_dark</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="colorPrimary">@color/skeuo_brass</item>
+    </style>
+</resources>

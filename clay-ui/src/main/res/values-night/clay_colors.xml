@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="clay_background">#1B1E2C</color>
+    <color name="clay_surface">#2B3047</color>
+    <color name="clay_highlight">#29FFFFFF</color>
+    <color name="clay_shade">#66000000</color>
+    <color name="clay_drop">#B3000000</color>
+    <!-- 14.6:1 and 8.1:1 on the page. -->
+    <color name="clay_ink">#EEF0FA</color>
+    <color name="clay_muted">#AEB4CF</color>
+    <color name="clay_accent">#3D63E6</color>
+    <color name="clay_track">#3A4060</color>
+    <color name="clay_danger">#D93A49</color>
+
+    <!-- Pastels go deep in the dark; the inks go light. -->
+    <color name="clay_blue">#2C3A66</color>
+    <color name="clay_blue_ink">#C9D7FF</color>
+    <color name="clay_orange">#55392A</color>
+    <color name="clay_orange_ink">#FFD3B0</color>
+    <color name="clay_purple">#3D3166</color>
+    <color name="clay_purple_ink">#DCCBFF</color>
+    <color name="clay_mint">#22483D</color>
+    <color name="clay_mint_ink">#BDF0DA</color>
+    <color name="clay_pink">#55293A</color>
+    <color name="clay_pink_ink">#FFC9DA</color>
+    <color name="clay_yellow">#4D4222</color>
+    <color name="clay_yellow_ink">#FFE7A3</color>
+</resources>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Skeuo tokens; an app's theme can set any of them. -->
+    <attr name="skeuoColorPageInk" format="color" />
+    <attr name="skeuoColorPageMuted" format="color" />
+    <attr name="skeuoColorBrass" format="color" />
+    <attr name="skeuoColorLed" format="color" />
+
+    <attr name="skeuoMaterial" format="enum">
+        <enum name="leather" value="0" />
+        <enum name="paper" value="1" />
+        <enum name="wood" value="2" />
+        <enum name="metal" value="3" />
+        <enum name="glass" value="4" />
+        <!-- Glossy plastic in skeuoColor (a call button, a keypad key). -->
+        <enum name="plastic" value="5" />
+    </attr>
+    <!-- The colour of a plastic part. -->
+    <attr name="skeuoColor" format="color" />
+    <attr name="skeuoCornerRadius" format="dimension" />
+    <attr name="skeuoIcon" format="reference" />
+    <attr name="skeuoSize" format="dimension" />
+
+    <declare-styleable name="SkeuoButton">
+        <attr name="skeuoMaterial" />
+        <attr name="skeuoColor" />
+        <attr name="skeuoCornerRadius" />
+    </declare-styleable>
+
+    <declare-styleable name="SkeuoIconButton">
+        <attr name="skeuoIcon" />
+        <attr name="skeuoMaterial" />
+        <attr name="skeuoColor" />
+        <attr name="skeuoSize" />
+        <!-- A round knob-like button instead of a rounded square. -->
+        <attr name="skeuoRound" format="boolean" />
+        <!-- An ImageView ignores android:enabled, so the button reads it. -->
+        <attr name="android:enabled" />
+    </declare-styleable>
+
+    <declare-styleable name="SkeuoCard">
+        <attr name="skeuoMaterial" />
+        <attr name="skeuoCornerRadius" />
+        <!-- A red push pin at the top left (a note pinned to a board). -->
+        <attr name="skeuoPin" format="boolean" />
+        <!-- A recess (a tray, a slot) instead of a raised part. -->
+        <attr name="skeuoInset" format="boolean" />
+        <attr name="skeuoColor" />
+    </declare-styleable>
+
+    <declare-styleable name="SkeuoSwitch">
+        <attr name="skeuoMaterial" />
+    </declare-styleable>
+
+    <declare-styleable name="SkeuoKnob">
+        <attr name="skeuoValue" format="float" />
+        <attr name="skeuoValueFrom" format="float" />
+        <attr name="skeuoValueTo" format="float" />
+        <attr name="skeuoStepSize" format="float" />
+        <attr name="skeuoSize" />
+        <attr name="android:enabled" />
+    </declare-styleable>
+
+    <declare-styleable name="SkeuoClock">
+        <attr name="skeuoMaterial" />
+        <attr name="skeuoSize" />
+        <!-- The red second hand (default true). It redraws the window once a second while the clock
+             is on screen; turn it off where idle battery matters more than the seconds. -->
+        <attr name="skeuoShowSeconds" format="boolean" />
+    </declare-styleable>
+</resources>

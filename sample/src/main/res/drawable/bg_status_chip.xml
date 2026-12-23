@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A status tag, not a control: a flat tonal fill with no outline, so it does not look tappable
+     next to the outlined glass chips. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="?attr/lgColorGlassSurface" />
+    <corners android:radius="16dp" />
+</shape>

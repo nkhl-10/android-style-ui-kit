@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 03 Layout views: Toolbar, CardView, Linear Layout, Grid Layout. Bottom navigation and tabs follow
+     in the activity layout, where the library's original navigation demos live. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/sec_layout"
+        style="@style/Showcase.Overline"
+        android:layout_marginTop="@dimen/section_gap"
+        android:text="@string/sec_layout_overline" />
+
+    <TextView
+        style="@style/Showcase.H2"
+        android:text="@string/sec_layout_title" />
+
+    <TextView
+        style="@style/Showcase.Body"
+        android:text="@string/sec_layout_body" />
+
+    <!-- Toolbar -->
+    <TextView
+        android:id="@+id/demo_toolbar"
+        style="@style/Showcase.Api"
+        android:text="@string/api_toolbar" />
+
+    <TextView
+        style="@style/Showcase.Caption"
+        android:text="@string/demo_toolbar" />
+
+    <com.styleuikit.liquidglass.kit.GlassToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/demo_gap"
+        app:lgLeadingIcon="@drawable/lg_ic_arrow_left"
+        app:lgSubtitle="@string/toolbar_subtitle"
+        app:lgTitle="@string/toolbar_title" />
+
+    <!-- CardView -->
+    <TextView
+        android:id="@+id/demo_card"
+        style="@style/Showcase.Api"
+        android:text="@string/api_card" />
+
+    <TextView
+        style="@style/Showcase.Caption"
+        android:text="@string/demo_card" />
+
+    <com.styleuikit.liquidglass.GlassCard
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/demo_gap"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="16dp">
+
+        <com.styleuikit.liquidglass.kit.GlassImageView
+            android:id="@+id/card_avatar"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:importantForAccessibility="no"
+            app:lgCircle="true" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="14dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <com.styleuikit.liquidglass.kit.GlassTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/card_name"
+                app:lgTextRole="title" />
+
+            <com.styleuikit.liquidglass.kit.GlassTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/card_role"
+                app:lgTextRole="caption" />
+        </LinearLayout>
+
+        <com.styleuikit.liquidglass.kit.GlassButton
+            android:id="@+id/card_follow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/card_follow"
+            app:lgVariant="primary" />
+    </com.styleuikit.liquidglass.GlassCard>
+
+    <!-- Linear Layout -->
+    <TextView
+        android:id="@+id/demo_stack"
+        style="@style/Showcase.Api"
+        android:text="@string/api_stack" />
+
+    <TextView
+        style="@style/Showcase.Caption"
+        android:text="@string/demo_stack" />
+
+    <com.styleuikit.liquidglass.kit.GlassStack
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/demo_gap"
+        app:lgGap="8dp">
+
+        <com.styleuikit.liquidglass.kit.GlassListItem
+            style="@style/Showcase.StackStep"
+            app:lgLeadingIcon="@drawable/lg_ic_user"
+            app:lgSubtitle="@string/stack_step_1_sub"
+            app:lgTitle="@string/stack_step_1" />
+
+        <com.styleuikit.liquidglass.kit.GlassListItem
+            style="@style/Showcase.StackStep"
+            app:lgLeadingIcon="@drawable/lg_ic_mail"
+            app:lgSubtitle="@string/stack_step_2_sub"
+            app:lgTitle="@string/stack_step_2" />
+
+        <com.styleuikit.liquidglass.kit.GlassListItem
+            style="@style/Showcase.StackStep"
+            app:lgLeadingIcon="@drawable/lg_ic_share"
+            app:lgSubtitle="@string/stack_step_3_sub"
+            app:lgTitle="@string/stack_step_3" />
+    </com.styleuikit.liquidglass.kit.GlassStack>
+
+    <!-- Grid Layout -->
+    <TextView
+        android:id="@+id/demo_grid"
+        style="@style/Showcase.Api"
+        android:text="@string/api_grid" />
+
+    <TextView
+        style="@style/Showcase.Caption"
+        android:text="@string/demo_grid" />
+
+    <com.styleuikit.liquidglass.kit.GlassGrid
+        android:id="@+id/layout_grid"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/demo_gap"
+        app:lgColumns="3"
+        app:lgGap="12dp" />
+</LinearLayout>

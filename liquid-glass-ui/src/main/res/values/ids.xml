@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ScrollHideBottomNav stores its animation state on the view via setTag(key, ...). The key
+         must be a real id resource, and it must belong to this library rather than to whichever
+         app is hosting it. -->
+    <item name="lg_scroll_hide_tag" type="id" />
+
+    <!-- BottomNav marks each label with the text style it was measured at, so a later re-measure
+         does not shrink an already-shrunk label a second time. -->
+    <item name="lg_nav_label_style" type="id" />
+</resources>

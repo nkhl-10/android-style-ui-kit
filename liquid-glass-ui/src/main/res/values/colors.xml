@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Light-theme defaults. Glass in light mode is a white veil, not a dark one: reusing the dark
+  values here would leave light text on a light background, which is the usual way a glass set
+  breaks when it is only ever designed in one theme.
+-->
+<resources>
+    <color name="lg_glass_surface">#57FFFFFF</color>
+    <color name="lg_glass_stroke">#24000000</color>
+    <color name="lg_glass_highlight">#F2FFFFFF</color>
+    <color name="lg_on_glass">#0B0B0C</color>
+    <color name="lg_on_glass_muted">#3F4652</color>
+    <color name="lg_accent">#2563EB</color>
+    <color name="lg_scrim">#8C000000</color>
+    <color name="lg_scrim_opaque">#FAFFFFFF</color>
+    <color name="lg_error">#DC2626</color>
+    <color name="lg_success">#15803D</color>
+    <color name="lg_warning">#B45309</color>
+    <!-- Solid surfaces for the date and time pickers, which cannot be glass. -->
+    <color name="lg_picker_surface">#FFFFFF</color>
+    <color name="lg_picker_field">#EEF2F7</color>
+</resources>

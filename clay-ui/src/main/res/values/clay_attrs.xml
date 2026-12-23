@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Clay tokens; an app's theme can set any of them. -->
+    <attr name="clayColorBackground" format="color" />
+    <attr name="clayColorSurface" format="color" />
+    <attr name="clayColorHighlight" format="color" />
+    <attr name="clayColorShade" format="color" />
+    <attr name="clayColorDrop" format="color" />
+    <attr name="clayColorInk" format="color" />
+    <attr name="clayColorMuted" format="color" />
+    <attr name="clayColorAccent" format="color" />
+    <attr name="clayColorTrack" format="color" />
+    <attr name="clayColorDanger" format="color" />
+
+    <!-- The part's fill. Text and icons on it get an ink that reads on it. -->
+    <attr name="clayColor" format="color" />
+    <!-- Ink for text and icons; by default one that reads on the fill. -->
+    <attr name="clayInk" format="color" />
+    <attr name="clayDepth" format="enum">
+        <enum name="small" value="0" />
+        <enum name="medium" value="1" />
+        <enum name="large" value="2" />
+    </attr>
+    <attr name="clayCornerRadius" format="dimension" />
+    <!-- Bob gently twice when shown and again when tapped, then rest (never with animations off). -->
+    <attr name="clayFloat" format="boolean" />
+    <attr name="clayIcon" format="reference" />
+    <attr name="claySize" format="dimension" />
+
+    <declare-styleable name="ClayCard">
+        <attr name="clayColor" />
+        <attr name="clayDepth" />
+        <attr name="clayCornerRadius" />
+        <attr name="clayFloat" />
+    </declare-styleable>
+
+    <declare-styleable name="ClayButton">
+        <attr name="clayVariant" format="enum">
+            <!-- The accent: the screen's main action. -->
+            <enum name="accent" value="0" />
+            <!-- Clay of the surface colour, accent ink. -->
+            <enum name="soft" value="1" />
+        </attr>
+        <attr name="clayColor" />
+    </declare-styleable>
+
+    <declare-styleable name="ClayIconButton">
+        <attr name="clayIcon" />
+        <attr name="clayColor" />
+        <attr name="clayInk" />
+        <attr name="claySize" />
+        <attr name="clayFloat" />
+        <!-- An ImageView ignores android:enabled, so the button reads it. -->
+        <attr name="android:enabled" />
+    </declare-styleable>
+
+    <declare-styleable name="ClayChip">
+        <attr name="clayColor" />
+        <attr name="clayInk" />
+        <!-- Fill when checked; white or dark ink is picked to read on it. -->
+        <attr name="clayCheckedColor" format="color" />
+    </declare-styleable>
+
+    <declare-styleable name="ClayBadge">
+        <attr name="clayCount" format="integer" />
+        <attr name="clayColor" />
+    </declare-styleable>
+
+    <declare-styleable name="ClayAvatar">
+        <!-- One or two letters. -->
+        <attr name="android:text" />
+        <attr name="clayColor" />
+        <attr name="clayInk" />
+        <attr name="claySize" />
+    </declare-styleable>
+</resources>

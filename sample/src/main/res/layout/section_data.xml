@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 05 Data views: RecyclerView, List Item, Grid Item, Chip, Badge, Empty State. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/sec_data"
+        style="@style/Showcase.Overline"
+        android:layout_marginTop="@dimen/section_gap"
+        android:text="@string/sec_data_overline" />
+
+    <TextView
+        style="@style/Showcase.H2"
+        android:text="@string/sec_data_title" />
+
+    <TextView
+        style="@style/Showcase.Body"
+        android:text="@string/sec_data_body" />
+
+    <!-- RecyclerView -->
+    <TextView
+        android:id="@+id/demo_recycler"
+        style="@style/Showcase.Api"
+        android:text="@string/api_recycler" />
+
+    <TextView
+        style="@style/Showcase.Caption"
+        android:text="@string/demo_recycler" />
+
+    <!-- Bleeds to the screen edges so cards scroll in from beyond the page gutter. -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recent_list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/page_gutter_negative"
+        android:layout_marginTop="@dimen/demo_gap"
+        android:clipToPadding="false"
+        android:orientation="horizontal"
+        android:overScrollMode="never" />
+
+    <!-- List Item -->
+    <TextView
+        android:id="@+id/demo_list_item"
+        style="@style/Showcase.Api"
+        android:text="@string/api_list_item" />
+
+    <TextView
+        style="@style/Showcase.Caption"
+        android:text="@string/demo_list_item" />
+
+    <com.styleuikit.liquidglass.GlassCard
+        android:id="@+id/list_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/demo_gap"
+        android:orientation="vertical"
+        android:paddingVertical="4dp">
+
+        <com.styleuikit.liquidglass.kit.GlassListItem
+            android:id="@+id/item_wifi"
+            style="@style/Showcase.ListRow"
+            app:lgLeadingIcon="@drawable/lg_ic_cloud"
+            app:lgShowChevron="true"
+            app:lgSubtitle="@string/list_wifi_sub"
+            app:lgTitle="@string/list_wifi"
+            app:lgTrailingText="@string/list_on" />
+
+        <com.styleuikit.liquidglass.kit.GlassDivider
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:lgDividerInset="70dp" />
+
+        <com.styleuikit.liquidglass.kit.GlassListItem
+            android:id="@+id/item_notifications"
+            style="@style/Showcase.ListRow"
+            app:lgLeadingIcon="@drawable/lg_ic_bell"
+            app:lgShowChevron="true"
+            app:lgSubtitle="@string/list_notifications_sub"
+            app:lgTitle="@string/list_notifications">
+
+            <com.styleuikit.liquidglass.kit.GlassBadge
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                app:lgBadgeCount="3"
+                app:lgBadgeTone="error" />
+        </com.styleuikit.liquidglass.kit.GlassListItem>
+
+        <com.styleuikit.liquidglass.kit.GlassDivider
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:lgDividerInset="70dp" />
+
+        <com.styleuikit.liquidglass.kit.GlassListItem
+            android:id="@+id/item_backup"
+            style="@style/Showcase.ListRow"
+            app:lgLeadingIcon="@drawable/lg_ic_download"
+            app:lgSubtitle="@string/list_backup_sub"
+            app:lgTitle="@string/list_backup">
+
+            <com.styleuikit.liquidglass.kit.GlassSwitch
+                android:id="@+id/item_backup_switch"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:contentDescription="@string/list_backup" />
+        </com.styleuikit.liquidglass.kit.GlassListItem>
+    </com.styleuikit.liquidglass.GlassCard>
+
+    <!-- Grid Item -->
+    <TextView
+        android:id="@+id/demo_grid_item"
+        style="@style/Showcase.Api"
+        android:text="@string/api_grid_item" />
+
+    <TextView
+        style="@style/Showcase.Caption"
+        android:text="@string/demo_grid_item" />
+
+    <com.styleuikit.liquidglass.kit.GlassGrid
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/demo_gap"
+        app:lgColumns="2"
+        app:lgGap="12dp">
+
+        <com.styleuikit.liquidglass.kit.GlassGridItem
+            android:id="@+id/grid_photos"
+            style="@style/Showcase.GridTile"
+            app:lgLeadingIcon="@drawable/lg_ic_image"
+            app:lgSubtitle="@string/grid_photos_sub"
+            app:lgTitle="@string/grid_photos" />
+
+        <com.styleuikit.liquidglass.kit.GlassGridItem
+            android:id="@+id/grid_music"
+            style="@style/Showcase.GridTile"
+            app:lgLeadingIcon="@drawable/lg_ic_play"
+            app:lgSubtitle="@string/grid_music_sub"
+            app:lgTitle="@string/grid_music" />
+
+        <com.styleuikit.liquidglass.kit.GlassGridItem
+            android:id="@+id/grid_files"
+            style="@style/Showcase.GridTile"
+            app:lgLeadingIcon="@drawable/lg_ic_folder"
+            app:lgSubtitle="@string/grid_files_sub"
+            app:lgTitle="@string/grid_files" />
+
+        <com.styleuikit.liquidglass.kit.GlassGridItem
+            android:id="@+id/grid_shared"
+            style="@style/Showcase.GridTile"
+            app:lgLeadingIcon="@drawable/lg_ic_user"
+            app:lgSubtitle="@string/grid_shared_sub"
+            app:lgTitle="@string/grid_shared" />
+    </com.styleuikit.liquidglass.kit.GlassGrid>
+
+    <!-- Chip -->
+    <TextView
+        android:id="@+id/demo_chip"
+        style="@style/Showcase.Api"
+        android:text="@string/api_chip" />
+
+    <TextView
+        style="@style/Showcase.Caption"
+        android:text="@string/demo_chip" />
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/chip_filters"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/demo_gap"
+        app:chipSpacingHorizontal="8dp"
+        app:chipSpacingVertical="0dp"
+        app:selectionRequired="true"
+        app:singleSelection="true" />
+
+    <com.styleuikit.liquidglass.kit.GlassTextView
+        android:id="@+id/chip_caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:accessibilityLiveRegion="polite"
+        app:lgTextRole="caption" />
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/chip_tags"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        app:chipSpacingHorizontal="8dp"
+        app:chipSpacingVertical="0dp" />
+
+    <!-- Badge -->
+    <TextView
+        android:id="@+id/demo_badge"
+        style="@style/Showcase.Api"
+        android:text="@string/api_badge" />
+
+    <TextView
+        style="@style/Showcase.Caption"
+        android:text="@string/demo_badge" />
+
+    <com.styleuikit.liquidglass.GlassCard
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/demo_gap"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="14dp">
+
+        <FrameLayout
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/cd_bell_badge"
+            android:focusable="true">
+
+            <com.styleuikit.liquidglass.kit.GlassIcon
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:src="@drawable/lg_ic_bell" />
+
+            <com.styleuikit.liquidglass.kit.GlassBadge
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="6dp"
+                android:layout_marginEnd="4dp"
+                android:importantForAccessibility="no"
+                app:lgBadgeCount="3"
+                app:lgBadgeTone="error" />
+        </FrameLayout>
+
+        <com.styleuikit.liquidglass.kit.GlassStack
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:lgGap="8dp">
+
+            <com.styleuikit.liquidglass.kit.GlassBadge
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:lgBadgeCount="128"
+                app:lgBadgeTone="accent" />
+
+            <com.styleuikit.liquidglass.kit.GlassBadge
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/badge_new"
+                app:lgBadgeTone="success" />
+
+            <com.styleuikit.liquidglass.kit.GlassBadge
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/badge_beta"
+                app:lgBadgeTone="neutral" />
+
+            <com.styleuikit.liquidglass.kit.GlassBadge
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/cd_badge_dot"
+                app:lgBadgeCount="0"
+                app:lgBadgeTone="success" />
+        </com.styleuikit.liquidglass.kit.GlassStack>
+    </com.styleuikit.liquidglass.GlassCard>
+
+    <!-- Empty State -->
+    <TextView
+        android:id="@+id/demo_empty"
+        style="@style/Showcase.Api"
+        android:text="@string/api_empty" />
+
+    <TextView
+        style="@style/Showcase.Caption"
+        android:text="@string/demo_empty" />
+
+    <com.styleuikit.liquidglass.GlassCard
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/demo_gap"
+        android:orientation="vertical">
+
+        <com.styleuikit.liquidglass.kit.GlassEmptyState
+            android:id="@+id/empty_state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:lgActionText="@string/empty_action"
+            app:lgLeadingIcon="@drawable/lg_ic_inbox"
+            app:lgSubtitle="@string/empty_message"
+            app:lgTitle="@string/empty_title" />
+    </com.styleuikit.liquidglass.GlassCard>
+</LinearLayout>

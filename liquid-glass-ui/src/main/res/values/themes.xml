@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Two ways to adopt the library:
+
+    1. Extend `Theme.LiquidGlass` for the whole app, or
+    2. Keep your own theme and merge `ThemeOverlay.LiquidGlass` into it.
+
+  The overlay exists because most apps already have a theme they cannot reparent. It only defines
+  this library's own attributes, so it cannot disturb anything else.
+-->
+<resources>
+
+    <style name="ThemeOverlay.LiquidGlass" parent="">
+        <item name="lgColorGlassSurface">@color/lg_glass_surface</item>
+        <item name="lgColorGlassStroke">@color/lg_glass_stroke</item>
+        <item name="lgColorGlassHighlight">@color/lg_glass_highlight</item>
+        <item name="lgChipStyle">@style/Widget.LiquidGlass.Chip</item>
+        <item name="lgColorOnGlass">@color/lg_on_glass</item>
+        <item name="lgColorOnGlassMuted">@color/lg_on_glass_muted</item>
+        <item name="lgColorAccent">@color/lg_accent</item>
+        <item name="lgColorOnAccent">@android:color/white</item>
+        <item name="lgColorScrim">@color/lg_scrim</item>
+        <item name="lgColorScrimOpaque">@color/lg_scrim_opaque</item>
+        <item name="lgCornerRadius">@dimen/lg_corner_radius</item>
+        <item name="lgBlurRadius">@dimen/lg_blur_radius</item>
+        <item name="lgGlassStrokeWidth">@dimen/lg_glass_stroke_width</item>
+        <item name="lgColorError">@color/lg_error</item>
+        <item name="lgColorSuccess">@color/lg_success</item>
+        <item name="lgColorWarning">@color/lg_warning</item>
+    </style>
+
+    <style name="Theme.LiquidGlass" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="lgColorGlassSurface">@color/lg_glass_surface</item>
+        <item name="lgColorGlassStroke">@color/lg_glass_stroke</item>
+        <item name="lgColorGlassHighlight">@color/lg_glass_highlight</item>
+        <item name="lgChipStyle">@style/Widget.LiquidGlass.Chip</item>
+        <item name="lgColorOnGlass">@color/lg_on_glass</item>
+        <item name="lgColorOnGlassMuted">@color/lg_on_glass_muted</item>
+        <item name="lgColorAccent">@color/lg_accent</item>
+        <item name="lgColorOnAccent">@android:color/white</item>
+        <item name="lgColorScrim">@color/lg_scrim</item>
+        <item name="lgColorScrimOpaque">@color/lg_scrim_opaque</item>
+        <item name="lgCornerRadius">@dimen/lg_corner_radius</item>
+        <item name="lgBlurRadius">@dimen/lg_blur_radius</item>
+        <item name="lgGlassStrokeWidth">@dimen/lg_glass_stroke_width</item>
+        <item name="lgColorError">@color/lg_error</item>
+        <item name="lgColorSuccess">@color/lg_success</item>
+        <item name="lgColorWarning">@color/lg_warning</item>
+    </style>
+
+    <!-- Navigation label sizes. Three steps so a five-item bar can shrink its labels rather than
+         truncate them; Material's guidance is that a nav item keeps BOTH icon and label. -->
+    <!-- GlassChip's base: Material's chip with its opaque surface layer removed, so the chip's own
+         translucent fill is all there is between the backdrop and the label. -->
+    <style name="Widget.LiquidGlass.Chip" parent="Widget.MaterialComponents.Chip.Action">
+        <item name="chipSurfaceColor">@android:color/transparent</item>
+    </style>
+
+    <style name="LgNavLabel" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="LgNavLabel.Compact">
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <style name="LgNavLabel.Tight">
+        <item name="android:textSize">10sp</item>
+    </style>
+
+    <!--
+      Typography scale. GlassTextView applies these roles in code; the styles are here for apps
+      that would rather keep a plain TextView and set android:textAppearance.
+    -->
+    <style name="TextAppearance.LiquidGlass" parent="">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">?attr/lgColorOnGlass</item>
+    </style>
+
+    <style name="TextAppearance.LiquidGlass.Display">
+        <item name="android:textSize">32sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.LiquidGlass.Headline">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.LiquidGlass.Title">
+        <item name="android:textSize">18sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="TextAppearance.LiquidGlass.Body">
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="TextAppearance.LiquidGlass.Label">
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="TextAppearance.LiquidGlass.Caption">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">?attr/lgColorOnGlassMuted</item>
+    </style>
+
+    <!--
+      Window for GlassDialog and GlassLoadingDialog. An overlay, not a full theme: it is applied on
+      top of the host activity's theme, so every lg* token and the app's own colours still resolve.
+    -->
+    <style name="LgDialogWindow" parent="">
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.Dialog</item>
+        <item name="android:windowCloseOnTouchOutside">true</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+    </style>
+
+    <!-- Material's date and time pickers, in the kit's accent. -->
+    <!-- Material 3's pickers draw their surfaces and selected chips from the surface-container
+         and container roles. Left unset they come from the host's baseline palette, which made
+         the time picker lavender and pink next to a blue accent. Surfaces are neutral here, and
+         every selection is a wash of the accent. -->
+    <style name="ThemeOverlay.LiquidGlass.DatePicker" parent="ThemeOverlay.Material3.MaterialCalendar">
+        <item name="colorPrimary">?attr/lgColorAccent</item>
+        <item name="colorOnPrimary">?attr/lgColorOnAccent</item>
+        <item name="colorPrimaryContainer">@color/lg_accent_container</item>
+        <item name="colorOnPrimaryContainer">?attr/lgColorAccent</item>
+        <item name="colorSecondaryContainer">@color/lg_accent_container</item>
+        <item name="colorOnSecondaryContainer">?attr/lgColorOnGlass</item>
+        <item name="colorTertiaryContainer">@color/lg_accent_container</item>
+        <item name="colorOnTertiaryContainer">?attr/lgColorAccent</item>
+        <item name="colorSurface">@color/lg_picker_surface</item>
+        <item name="colorSurfaceContainer">@color/lg_picker_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/lg_picker_surface</item>
+        <item name="colorSurfaceContainerHighest">@color/lg_picker_field</item>
+        <item name="colorOnSurface">?attr/lgColorOnGlass</item>
+        <item name="colorOnSurfaceVariant">?attr/lgColorOnGlassMuted</item>
+        <item name="colorOutline">?attr/lgColorGlassStroke</item>
+        <item name="elevationOverlayEnabled">false</item>
+    </style>
+
+    <style name="ThemeOverlay.LiquidGlass.TimePicker" parent="ThemeOverlay.Material3.MaterialTimePicker">
+        <item name="colorPrimary">?attr/lgColorAccent</item>
+        <item name="colorOnPrimary">?attr/lgColorOnAccent</item>
+        <item name="colorPrimaryContainer">@color/lg_accent_container</item>
+        <item name="colorOnPrimaryContainer">?attr/lgColorAccent</item>
+        <item name="colorSecondaryContainer">@color/lg_accent_container</item>
+        <item name="colorOnSecondaryContainer">?attr/lgColorOnGlass</item>
+        <item name="colorTertiaryContainer">@color/lg_accent_container</item>
+        <item name="colorOnTertiaryContainer">?attr/lgColorAccent</item>
+        <item name="colorSurface">@color/lg_picker_surface</item>
+        <item name="colorSurfaceContainer">@color/lg_picker_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/lg_picker_surface</item>
+        <item name="colorSurfaceContainerHighest">@color/lg_picker_field</item>
+        <item name="colorOnSurface">?attr/lgColorOnGlass</item>
+        <item name="colorOnSurfaceVariant">?attr/lgColorOnGlassMuted</item>
+        <item name="colorOutline">?attr/lgColorGlassStroke</item>
+        <item name="elevationOverlayEnabled">false</item>
+    </style>
+
+    <!-- The same two pickers for hosts still on a MaterialComponents (M2) theme, which lacks the
+         surface-container colours the Material3 overlays read. GlassPickers chooses per host. -->
+    <style name="ThemeOverlay.LiquidGlass.DatePickerM2" parent="ThemeOverlay.MaterialComponents.MaterialCalendar">
+        <item name="colorPrimary">?attr/lgColorAccent</item>
+        <item name="colorOnPrimary">?attr/lgColorOnAccent</item>
+    </style>
+
+    <style name="ThemeOverlay.LiquidGlass.TimePickerM2" parent="ThemeOverlay.MaterialComponents.TimePicker">
+        <item name="colorPrimary">?attr/lgColorAccent</item>
+        <item name="colorOnPrimary">?attr/lgColorOnAccent</item>
+    </style>
+
+    <!--
+      GlassBottomSheet. Material's own sheet background is made transparent so the kit's glass
+      surface (rounded top, rim, drag handle) is the only one drawn, and the sheet pads itself for
+      the navigation bar instead of Material doing it a second time.
+    -->
+    <style name="ThemeOverlay.LiquidGlass.BottomSheet" parent="ThemeOverlay.MaterialComponents.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.LiquidGlass.BottomSheet</item>
+        <item name="enableEdgeToEdge">true</item>
+    </style>
+
+    <style name="Widget.LiquidGlass.BottomSheet" parent="Widget.MaterialComponents.BottomSheet.Modal">
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="android:elevation">0dp</item>
+        <item name="paddingBottomSystemWindowInsets">false</item>
+    </style>
+
+</resources>

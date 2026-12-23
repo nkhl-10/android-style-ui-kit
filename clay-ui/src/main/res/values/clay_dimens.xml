@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Every clay view keeps room for its drop shadow inside its bounds (Clay.Depth). A negative
+      margin of the side room lines its face up with the text around it.
+    -->
+    <dimen name="clay_bleed_small">-8dp</dimen>
+    <dimen name="clay_bleed_medium">-14dp</dimen>
+    <dimen name="clay_bleed_large">-21dp</dimen>
+</resources>

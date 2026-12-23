@@ -1,0 +1,911 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The whole showcase is this one screen.
+
+  Z-order is the order below: the page scrolls under a floating glass header and a floating
+  glass capsule, which is what makes the blur visible - the page has to pass behind them.
+  The window background is the vivid BackdropDrawable (set in code), so every glass surface,
+  on the page or over it, has something to frost.
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.styleuikit.sample.EdgeFadeScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/block_gap"
+        android:requiresFadingEdge="vertical"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/page"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/page_gutter">
+
+            <!-- ============================== Intro ============================== -->
+
+            <com.styleuikit.liquidglass.GlassCard
+                android:id="@+id/intro_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    style="@style/Showcase.Overline"
+                    android:text="@string/intro_overline" />
+
+                <TextView
+                    style="@style/Showcase.H1"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/intro_title" />
+
+                <TextView
+                    style="@style/Showcase.Body"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/intro_body" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    app:chipSpacingHorizontal="8dp"
+                    app:chipSpacingVertical="8dp">
+
+                    <TextView
+                        android:id="@+id/blur_status"
+                        style="@style/Showcase.StatusChip" />
+
+                    <TextView
+                        android:id="@+id/theme_status"
+                        style="@style/Showcase.StatusChip" />
+
+                    <TextView
+                        android:id="@+id/count_status"
+                        style="@style/Showcase.StatusChip" />
+                </com.google.android.material.chip.ChipGroup>
+
+                <!-- What the glass sits on: each style shows the material a different way. -->
+                <TextView
+                    style="@style/Showcase.Overline"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/bg_overline" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/backdrop_styles"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    app:chipSpacingHorizontal="8dp"
+                    app:chipSpacingVertical="0dp"
+                    app:selectionRequired="true"
+                    app:singleSelection="true" />
+
+                <!-- Glass below Android 12 has no live blur (GlassFallback). This shows that look
+                     on a newer device; on an older one it is the look, so the chip is on and fixed. -->
+                <TextView
+                    style="@style/Showcase.Overline"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/blur_overline" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/blur_modes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    app:chipSpacingHorizontal="8dp"
+                    app:chipSpacingVertical="0dp" />
+            </com.styleuikit.liquidglass.GlassCard>
+
+            <TextView
+                style="@style/Showcase.Overline"
+                android:layout_marginTop="@dimen/block_gap"
+                android:text="@string/index_overline" />
+
+            <!-- One labelled row of jump chips per group, built in code. -->
+            <LinearLayout
+                android:id="@+id/index_groups"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <!-- ============================== 01 Basic views ============================== -->
+
+            <include
+                android:id="@+id/basic"
+                layout="@layout/section_basic" />
+
+            <!-- ============================== 02 Input views ============================== -->
+
+            <include
+                android:id="@+id/input"
+                layout="@layout/section_input" />
+
+            <!-- ============================== 03 Layout views ============================== -->
+
+            <include
+                android:id="@+id/layout"
+                layout="@layout/section_layout" />
+
+            <!-- ============================== 03 (continued): Bottom Navigation + Tab Layout ============================== -->
+
+            <!-- LensTabLayout + LensTabs -->
+            <TextView
+                android:id="@+id/demo_lens_tabs"
+                style="@style/Showcase.Api"
+                android:text="@string/api_lens_tabs" />
+
+            <TextView
+                style="@style/Showcase.Caption"
+                android:text="@string/demo_lens_tabs" />
+
+            <com.styleuikit.liquidglass.nav.LensTabLayout
+                android:id="@+id/lens_tabs"
+                style="@style/Showcase.LensTabs"
+                android:layout_marginTop="@dimen/demo_gap" />
+
+            <TextView
+                android:id="@+id/tabs_caption"
+                style="@style/Showcase.Label"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="6dp"
+                android:accessibilityLiveRegion="polite" />
+
+            <!-- LensGlassBar + ScrollHideBottomNav, inside a phone-shaped frame -->
+            <TextView
+                android:id="@+id/demo_lens_glass_bar"
+                style="@style/Showcase.Api"
+                android:text="@string/api_lens_glass_bar" />
+
+            <TextView
+                style="@style/Showcase.Caption"
+                android:text="@string/demo_lens_glass_bar" />
+
+            <androidx.fragment.app.FragmentContainerView
+                android:id="@+id/mini_shell"
+                android:name="com.styleuikit.sample.MiniShellFragment"
+                android:layout_width="match_parent"
+                android:layout_height="380dp"
+                android:layout_marginTop="@dimen/demo_gap" />
+
+            <TextView
+                style="@style/Showcase.Label"
+                android:layout_marginTop="14dp"
+                android:fontFamily="monospace"
+                android:text="@string/accent_label" />
+
+            <LinearLayout
+                android:id="@+id/accent_row"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="-6dp"
+                android:layout_marginTop="2dp"
+                android:orientation="horizontal" />
+
+            <!-- LensBottomNav + BottomNav + NavHideBehavior -->
+            <TextView
+                android:id="@+id/demo_lens_bottom_nav"
+                style="@style/Showcase.Api"
+                android:text="@string/api_lens_bottom_nav" />
+
+            <TextView
+                style="@style/Showcase.Caption"
+                android:text="@string/demo_lens_bottom_nav" />
+
+            <com.styleuikit.liquidglass.GlassCard
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/demo_gap"
+                android:orientation="vertical"
+                android:paddingHorizontal="18dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="16dp">
+
+                <TextView
+                    style="@style/Showcase.Api"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/helper_glass"
+                    android:textSize="14sp" />
+
+                <TextView
+                    style="@style/Showcase.Caption"
+                    android:text="@string/helper_glass_body" />
+
+                <TextView
+                    style="@style/Showcase.Api"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/helper_shape"
+                    android:textSize="14sp" />
+
+                <TextView
+                    style="@style/Showcase.Caption"
+                    android:text="@string/helper_shape_body" />
+
+                <TextView
+                    style="@style/Showcase.Api"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/helper_inset"
+                    android:textSize="14sp" />
+
+                <TextView
+                    style="@style/Showcase.Caption"
+                    android:text="@string/helper_inset_body" />
+
+                <TextView
+                    style="@style/Showcase.Api"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/helper_hide"
+                    android:textSize="14sp" />
+
+                <TextView
+                    style="@style/Showcase.Caption"
+                    android:text="@string/helper_hide_body" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_show_bar"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/show_bar" />
+            </com.styleuikit.liquidglass.GlassCard>
+
+            <!-- ============================== 04 Dialogs and feedback ============================== -->
+
+            <include
+                android:id="@+id/feedback"
+                layout="@layout/section_feedback" />
+
+            <!-- ============================== 05 Data views ============================== -->
+
+            <include
+                android:id="@+id/data"
+                layout="@layout/section_data" />
+
+            <!-- ============================== 06 Pickers ============================== -->
+
+            <include
+                android:id="@+id/pickers"
+                layout="@layout/section_pickers" />
+
+            <!-- ============================== 07 Theme ============================== -->
+
+            <include
+                android:id="@+id/theme"
+                layout="@layout/section_theme" />
+
+            <!-- ============================== 07 (continued): Colors ============================== -->
+
+            <TextView
+                android:id="@+id/demo_tokens"
+                style="@style/Showcase.Api"
+                android:text="@string/api_tokens" />
+
+            <TextView
+                style="@style/Showcase.Caption"
+                android:text="@string/demo_tokens" />
+
+            <!-- Rows are added in code, from the theme as it resolves right now. -->
+            <com.styleuikit.liquidglass.GlassCard
+                android:id="@+id/token_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/demo_gap"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="12dp" />
+
+            <!-- GlassTokens.onLight -->
+            <TextView
+                android:id="@+id/demo_on_light"
+                style="@style/Showcase.Api"
+                android:text="@string/api_on_light" />
+
+            <TextView
+                style="@style/Showcase.Caption"
+                android:text="@string/demo_on_light" />
+
+            <com.styleuikit.liquidglass.GlassCard
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/demo_gap"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <LinearLayout
+                    android:id="@+id/on_light_before"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_white_well"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="12dp" />
+
+                <LinearLayout
+                    android:id="@+id/on_light_after"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_white_well"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="12dp" />
+            </com.styleuikit.liquidglass.GlassCard>
+
+            <!-- ============================== 08 Liquid glass extras ============================== -->
+
+            <TextView
+                android:id="@+id/sec_surfaces"
+                style="@style/Showcase.Overline"
+                android:layout_marginTop="@dimen/section_gap"
+                android:text="@string/sec_surfaces_overline" />
+
+            <TextView
+                style="@style/Showcase.H2"
+                android:text="@string/sec_surfaces_title" />
+
+            <TextView
+                style="@style/Showcase.Body"
+                android:text="@string/sec_surfaces_body" />
+
+            <!-- GlassCard -->
+            <TextView
+                android:id="@+id/demo_glass_card"
+                style="@style/Showcase.Api"
+                android:text="@string/api_glass_card" />
+
+            <TextView
+                style="@style/Showcase.Caption"
+                android:text="@string/demo_glass_card" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/demo_gap"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <com.styleuikit.liquidglass.GlassCard style="@style/Showcase.StatCard">
+
+                    <TextView
+                        style="@style/Showcase.Value"
+                        android:text="@string/stat_scale_value" />
+
+                    <TextView
+                        style="@style/Showcase.Label"
+                        android:text="@string/stat_scale_label" />
+                </com.styleuikit.liquidglass.GlassCard>
+
+                <com.styleuikit.liquidglass.GlassCard
+                    style="@style/Showcase.StatCard"
+                    android:layout_marginStart="@dimen/stat_gap">
+
+                    <TextView
+                        style="@style/Showcase.Value"
+                        android:text="@string/stat_blur_value" />
+
+                    <TextView
+                        style="@style/Showcase.Label"
+                        android:text="@string/stat_blur_label" />
+                </com.styleuikit.liquidglass.GlassCard>
+
+                <com.styleuikit.liquidglass.GlassCard
+                    style="@style/Showcase.StatCard"
+                    android:layout_marginStart="@dimen/stat_gap">
+
+                    <TextView
+                        style="@style/Showcase.Value"
+                        android:text="@string/stat_rate_value" />
+
+                    <TextView
+                        style="@style/Showcase.Label"
+                        android:text="@string/stat_rate_label" />
+                </com.styleuikit.liquidglass.GlassCard>
+            </LinearLayout>
+
+            <!-- GlassBlurView -->
+            <TextView
+                android:id="@+id/demo_glass_blur_view"
+                style="@style/Showcase.Api"
+                android:text="@string/api_glass_blur_view" />
+
+            <TextView
+                style="@style/Showcase.Caption"
+                android:text="@string/demo_glass_blur_view" />
+
+            <com.styleuikit.liquidglass.GlassBlurView
+                android:id="@+id/panel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/demo_gap"
+                android:paddingStart="16dp"
+                android:paddingTop="16dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="8dp"
+                app:glassCornerRadius="24dp"
+                app:glassTint="@color/panel_tint">
+
+                <ImageView
+                    android:id="@+id/panel_icon"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_glyph"
+                    android:importantForAccessibility="no"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_cloud"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:tint="?attr/colorOnPrimary" />
+
+                <TextView
+                    android:id="@+id/panel_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="8dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/panel_title"
+                    android:textColor="?attr/lgColorOnGlass"
+                    android:textSize="16sp"
+                    app:layout_constraintEnd_toStartOf="@id/panel_time"
+                    app:layout_constraintStart_toEndOf="@id/panel_icon"
+                    app:layout_constraintTop_toTopOf="@id/panel_icon" />
+
+                <TextView
+                    android:id="@+id/panel_time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="4dp"
+                    android:text="@string/panel_time"
+                    android:textColor="?attr/lgColorOnGlassMuted"
+                    android:textSize="12sp"
+                    app:layout_constraintBaseline_toBaselineOf="@id/panel_title"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <TextView
+                    android:id="@+id/panel_body"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginEnd="4dp"
+                    android:lineSpacingMultiplier="1.25"
+                    android:text="@string/panel_body"
+                    android:textColor="?attr/lgColorOnGlassMuted"
+                    android:textSize="14sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="@id/panel_title"
+                    app:layout_constraintTop_toBottomOf="@id/panel_title" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/panel_open"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/panel_open"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/panel_body" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/panel_undo"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:text="@string/panel_undo"
+                    android:textColor="?attr/lgColorOnGlass"
+                    app:layout_constraintBaseline_toBaselineOf="@id/panel_open"
+                    app:layout_constraintEnd_toStartOf="@id/panel_open" />
+            </com.styleuikit.liquidglass.GlassBlurView>
+
+            <!-- GlassBar -->
+            <TextView
+                android:id="@+id/demo_glass_bar"
+                style="@style/Showcase.Api"
+                android:text="@string/api_glass_bar" />
+
+            <TextView
+                style="@style/Showcase.Caption"
+                android:text="@string/demo_glass_bar" />
+
+            <com.styleuikit.liquidglass.GlassBar
+                android:id="@+id/media_bar"
+                android:layout_width="match_parent"
+                android:layout_height="76dp"
+                android:layout_marginTop="@dimen/demo_gap"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingEnd="6dp"
+                app:glassCornerRadius="24dp">
+
+                <View
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_album"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/media_title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-medium"
+                        android:singleLine="true"
+                        android:textColor="?attr/lgColorOnGlass"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/media_subtitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:textColor="?attr/lgColorOnGlassMuted"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/media_prev"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_previous"
+                    android:padding="14dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_skip_back"
+                    app:tint="?attr/lgColorOnGlass" />
+
+                <ImageButton
+                    android:id="@+id/media_play"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:padding="12dp"
+                    android:scaleType="fitCenter"
+                    app:tint="?attr/lgColorOnGlass" />
+
+                <ImageButton
+                    android:id="@+id/media_next"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_next"
+                    android:padding="14dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_skip_forward"
+                    app:tint="?attr/lgColorOnGlass" />
+            </com.styleuikit.liquidglass.GlassBar>
+
+            <!-- GlassDrawable: the background is set in code (it needs the tile bitmap) -->
+            <TextView
+                android:id="@+id/demo_glass_drawable"
+                style="@style/Showcase.Api"
+                android:text="@string/api_glass_drawable" />
+
+            <TextView
+                style="@style/Showcase.Caption"
+                android:text="@string/demo_glass_drawable" />
+
+            <LinearLayout
+                android:id="@+id/tile_glass"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/demo_gap"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    style="@style/Showcase.CardTitle"
+                    android:text="@string/tile_title" />
+
+                <TextView
+                    style="@style/Showcase.Caption"
+                    android:text="@string/tile_body"
+                    android:textColor="?attr/lgColorOnGlass" />
+
+                <TextView
+                    android:id="@+id/tile_pill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="14dp"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:paddingHorizontal="22dp"
+                    android:text="@string/tile_pill"
+                    android:textColor="?attr/lgColorOnGlass"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- ============================== 08 (continued): controls for camera screens ============================== -->
+
+            <!-- GlassIconButton -->
+            <TextView
+                android:id="@+id/demo_glass_icon_button"
+                style="@style/Showcase.Api"
+                android:text="@string/api_glass_icon_button" />
+
+            <TextView
+                style="@style/Showcase.Caption"
+                android:text="@string/demo_glass_icon_button" />
+
+            <FrameLayout
+                android:id="@+id/scene_frame"
+                style="@style/Showcase.Scene"
+                android:layout_width="match_parent"
+                android:layout_height="240dp"
+                android:layout_marginTop="@dimen/demo_gap">
+
+                <com.styleuikit.sample.SceneView
+                    android:id="@+id/scene"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/cd_scene" />
+
+                <com.styleuikit.liquidglass.StrokedTextView
+                    android:id="@+id/rec_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|start"
+                    android:layout_margin="18dp"
+                    android:drawableStart="@drawable/bg_rec_dot"
+                    android:drawablePadding="8dp"
+                    android:fontFeatureSettings="tnum"
+                    android:gravity="center_vertical"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    app:textStrokeColor="#99000000"
+                    app:textStrokeWidth="3dp" />
+
+                <com.styleuikit.liquidglass.GlassIconButton
+                    android:id="@+id/btn_record"
+                    style="@style/Showcase.GlassIcon"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="10dp"
+                    android:padding="16dp"
+                    app:glassCornerRadius="16dp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:layout_marginBottom="16dp"
+                    android:orientation="horizontal">
+
+                    <com.styleuikit.liquidglass.GlassIconButton
+                        android:id="@+id/btn_flash"
+                        style="@style/Showcase.GlassIcon"
+                        android:src="@drawable/ic_zap" />
+
+                    <com.styleuikit.liquidglass.GlassIconButton
+                        android:id="@+id/btn_flip"
+                        style="@style/Showcase.GlassIcon"
+                        android:layout_marginStart="20dp"
+                        android:contentDescription="@string/cd_flip"
+                        android:src="@drawable/ic_refresh" />
+
+                    <com.styleuikit.liquidglass.GlassIconButton
+                        android:id="@+id/btn_grid"
+                        style="@style/Showcase.GlassIcon"
+                        android:layout_marginStart="20dp"
+                        android:src="@drawable/ic_grid" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- StrokedTextView -->
+            <TextView
+                android:id="@+id/demo_stroked_text_view"
+                style="@style/Showcase.Api"
+                android:text="@string/api_stroked_text_view" />
+
+            <TextView
+                style="@style/Showcase.Caption"
+                android:text="@string/demo_stroked_text_view" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/demo_gap"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <FrameLayout
+                        android:id="@+id/stroke_plain_frame"
+                        style="@style/Showcase.Scene"
+                        android:layout_width="match_parent"
+                        android:layout_height="104dp">
+
+                        <com.styleuikit.sample.SceneView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:importantForAccessibility="no"
+                            android:tag="bright" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:text="@string/stroke_sample"
+                            android:textColor="#FFFFFFFF"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+                    </FrameLayout>
+
+                    <TextView
+                        style="@style/Showcase.Label"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="monospace"
+                        android:text="@string/stroke_plain_label" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/stat_gap"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <FrameLayout
+                        android:id="@+id/stroke_outlined_frame"
+                        style="@style/Showcase.Scene"
+                        android:layout_width="match_parent"
+                        android:layout_height="104dp">
+
+                        <com.styleuikit.sample.SceneView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:importantForAccessibility="no"
+                            android:tag="bright" />
+
+                        <com.styleuikit.liquidglass.StrokedTextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:text="@string/stroke_sample"
+                            android:textColor="#FFFFFFFF"
+                            android:textSize="20sp"
+                            android:textStyle="bold"
+                            app:textStrokeColor="#B3000000"
+                            app:textStrokeWidth="3dp" />
+                    </FrameLayout>
+
+                    <TextView
+                        style="@style/Showcase.Label"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="monospace"
+                        android:text="@string/stroke_outlined_label" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ============================== Footer ============================== -->
+
+            <com.styleuikit.liquidglass.kit.GlassButton
+                android:id="@+id/btn_theme_footer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/section_gap"
+                app:iconGravity="textStart" />
+
+            <TextView
+                style="@style/Showcase.Label"
+                android:layout_width="match_parent"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:text="@string/footer" />
+        </LinearLayout>
+    </com.styleuikit.sample.EdgeFadeScrollView>
+
+    <!-- ============================== Floating header (GlassBlurView) ============================== -->
+
+    <com.styleuikit.liquidglass.GlassBlurView
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_gravity="top"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="8dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="8dp"
+        app:glassCornerRadius="32dp"
+        app:glassElevation="4dp">
+
+        <ImageView
+            android:id="@+id/header_glyph"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_glyph"
+            android:importantForAccessibility="no"
+            android:padding="9dp"
+            android:src="@drawable/ic_droplet"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="?attr/colorOnPrimary" />
+
+        <TextView
+            android:id="@+id/header_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="8dp"
+            android:accessibilityHeading="true"
+            android:fontFamily="sans-serif-medium"
+            android:singleLine="true"
+            android:text="@string/header_title"
+            android:textColor="?attr/lgColorOnGlass"
+            android:textSize="17sp"
+            app:layout_constraintBottom_toTopOf="@id/header_subtitle"
+            app:layout_constraintEnd_toStartOf="@id/btn_theme"
+            app:layout_constraintStart_toEndOf="@id/header_glyph"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_chainStyle="packed" />
+
+        <TextView
+            android:id="@+id/header_subtitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:singleLine="true"
+            android:text="@string/header_subtitle"
+            android:textColor="?attr/lgColorOnGlassMuted"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@id/header_title"
+            app:layout_constraintStart_toStartOf="@id/header_title"
+            app:layout_constraintTop_toBottomOf="@id/header_title" />
+
+        <com.styleuikit.liquidglass.GlassIconButton
+            android:id="@+id/btn_theme"
+            style="@style/Showcase.GlassIcon"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="13dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </com.styleuikit.liquidglass.GlassBlurView>
+
+    <!-- ============================== Floating capsule (LensBottomNav) ============================== -->
+
+    <com.styleuikit.liquidglass.nav.LensBottomNav
+        android:id="@+id/bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginHorizontal="16dp"
+        app:elevation="0dp"
+        app:itemTextAppearanceActive="@style/LgNavLabel"
+        app:itemTextAppearanceInactive="@style/LgNavLabel"
+        app:labelVisibilityMode="labeled"
+        app:layout_behavior="com.styleuikit.liquidglass.nav.NavHideBehavior"
+        app:menu="@menu/showcase_nav"
+        app:paddingBottomSystemWindowInsets="false"
+        app:paddingLeftSystemWindowInsets="false"
+        app:paddingRightSystemWindowInsets="false" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

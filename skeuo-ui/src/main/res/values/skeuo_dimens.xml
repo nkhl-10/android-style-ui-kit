@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Minus the side room every skeuo part keeps for its shadow: lines a face up with text. -->
+    <dimen name="skeuo_bleed">-8dp</dimen>
+</resources>

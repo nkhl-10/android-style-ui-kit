@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Showcase">
+
+        <!-- Screen 1: pick a style. -->
+        <activity
+            android:name=".home.StylesActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Styles">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Screen 2, one per style. Exported so a test run can open one directly with am start. -->
+        <activity
+            android:name=".ShowcaseActivity"
+            android:exported="true"
+            android:label="@string/style_liquid" />
+
+        <activity
+            android:name=".flat.FlatShowcaseActivity"
+            android:exported="true"
+            android:label="@string/style_flat"
+            android:theme="@style/Theme.Flat" />
+
+        <activity
+            android:name=".neu.NeuShowcaseActivity"
+            android:exported="true"
+            android:label="@string/style_neu"
+            android:theme="@style/Theme.Neu" />
+
+        <activity
+            android:name=".clay.ClayShowcaseActivity"
+            android:exported="true"
+            android:label="@string/style_clay"
+            android:theme="@style/Theme.Clay" />
+
+        <activity
+            android:name=".skeuo.SkeuoShowcaseActivity"
+            android:exported="true"
+            android:label="@string/style_skeuo"
+            android:theme="@style/Theme.Skeuo" />
+    </application>
+
+</manifest>

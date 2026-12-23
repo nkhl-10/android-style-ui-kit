@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The showcase's own brand, layered over the library tokens. Light values here, dark values in
+  values-night. The library's lgColor* defaults are left alone except lgColorAccent, which is the
+  one token the README says an app normally overrides.
+-->
+<resources>
+    <color name="brand">#2563EB</color>
+    <!-- The brand as small text (overlines): darker than the brand, so 12sp caps clear 4.5:1 on
+         every backdrop style, the vivid ones included. -->
+    <color name="brand_ink">#172554</color>
+    <!-- A soft glow behind text that sits straight on the backdrop (a photo can be any colour
+         under any letter); on glass it is the glass's own colour, so it does not show there. -->
+    <color name="text_halo">#E6FFFFFF</color>
+    <!-- Secondary text. Darker than the library's muted ink: the showcase puts its descriptions
+         straight on a photo, where muted gray fell to 3.5:1 over mid-tone buildings. -->
+    <color name="ink_secondary">#1F2937</color>
+    <color name="on_brand">#FFFFFF</color>
+    <!-- The pair the lens is washed with and the selected label is drawn in. -->
+    <color name="brand_container">#DBE6FE</color>
+    <color name="on_brand_container">#0B2A6B</color>
+
+    <!-- First paint of the window, before the backdrop drawable is set. -->
+    <color name="backdrop_base">#EEF1FB</color>
+
+    <!-- Per-instance glassTint override on the GlassBlurView demo panel. -->
+    <color name="panel_tint">#B3EEF2FF</color>
+</resources>

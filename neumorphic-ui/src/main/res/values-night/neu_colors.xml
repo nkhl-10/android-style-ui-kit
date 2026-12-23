@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="neu_surface">#272B33</color>
+    <color name="neu_light_shadow">#B33A404B</color>
+    <color name="neu_dark_shadow">#E6111317</color>
+    <!-- 11.9:1 and 6.7:1 on the surface. -->
+    <color name="neu_ink">#E7EBF2</color>
+    <color name="neu_muted">#AAB3C2</color>
+    <!-- White text on the accent: 4.9:1. -->
+    <color name="neu_accent">#3366E8</color>
+    <color name="neu_danger">#FF8A80</color>
+</resources>

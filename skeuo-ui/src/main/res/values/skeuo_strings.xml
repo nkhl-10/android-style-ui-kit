@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="skeuo_key_delete">Delete</string>
+    <string name="skeuo_key_ok">Done</string>
+    <string name="skeuo_clock_desc">Clock, %1$s</string>
+</resources>

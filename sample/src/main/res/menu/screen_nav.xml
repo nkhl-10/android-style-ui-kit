@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The bottom bar on every style screen. Each item scrolls the page to one part of it. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_home" android:icon="@drawable/ui_ic_home" android:title="@string/nav_home" />
+    <item android:id="@+id/nav_search" android:icon="@drawable/ui_ic_search" android:title="@string/nav_search" />
+    <item android:id="@+id/nav_favorite" android:icon="@drawable/ui_ic_heart" android:title="@string/nav_favorite" />
+    <item android:id="@+id/nav_profile" android:icon="@drawable/ui_ic_user" android:title="@string/nav_profile" />
+</menu>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 06 Pickers: Date, Time, Color, File. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/sec_pickers"
+        style="@style/Showcase.Overline"
+        android:layout_marginTop="@dimen/section_gap"
+        android:text="@string/sec_pickers_overline" />
+
+    <TextView
+        style="@style/Showcase.H2"
+        android:text="@string/sec_pickers_title" />
+
+    <TextView
+        style="@style/Showcase.Body"
+        android:text="@string/sec_pickers_body" />
+
+    <TextView
+        android:id="@+id/demo_pickers"
+        style="@style/Showcase.Api"
+        android:text="@string/api_pickers" />
+
+    <TextView
+        style="@style/Showcase.Caption"
+        android:text="@string/demo_pickers" />
+
+    <com.styleuikit.liquidglass.GlassCard
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/demo_gap"
+        android:orientation="vertical"
+        android:paddingVertical="4dp">
+
+        <com.styleuikit.liquidglass.kit.GlassListItem
+            android:id="@+id/pick_date"
+            style="@style/Showcase.ListRow"
+            app:lgLeadingIcon="@drawable/lg_ic_calendar"
+            app:lgShowChevron="true"
+            app:lgSubtitle="@string/picker_date_kind"
+            app:lgTitle="@string/picker_date" />
+
+        <com.styleuikit.liquidglass.kit.GlassDivider
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:lgDividerInset="70dp" />
+
+        <com.styleuikit.liquidglass.kit.GlassListItem
+            android:id="@+id/pick_time"
+            style="@style/Showcase.ListRow"
+            app:lgLeadingIcon="@drawable/lg_ic_clock"
+            app:lgShowChevron="true"
+            app:lgSubtitle="@string/picker_time_kind"
+            app:lgTitle="@string/picker_time" />
+
+        <com.styleuikit.liquidglass.kit.GlassDivider
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:lgDividerInset="70dp" />
+
+        <com.styleuikit.liquidglass.kit.GlassListItem
+            android:id="@+id/pick_color"
+            style="@style/Showcase.ListRow"
+            app:lgLeadingIcon="@drawable/lg_ic_palette"
+            app:lgShowChevron="true"
+            app:lgSubtitle="@string/picker_color_kind"
+            app:lgTitle="@string/picker_color" />
+
+        <com.styleuikit.liquidglass.kit.GlassDivider
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:lgDividerInset="70dp" />
+
+        <com.styleuikit.liquidglass.kit.GlassListItem
+            android:id="@+id/pick_file"
+            style="@style/Showcase.ListRow"
+            app:lgLeadingIcon="@drawable/lg_ic_file"
+            app:lgShowChevron="true"
+            app:lgSubtitle="@string/picker_file_kind"
+            app:lgTitle="@string/picker_file" />
+    </com.styleuikit.liquidglass.GlassCard>
+
+    <TextView
+        android:id="@+id/demo_color_inline"
+        style="@style/Showcase.Api"
+        android:text="@string/api_color_inline" />
+
+    <TextView
+        style="@style/Showcase.Caption"
+        android:text="@string/demo_color_inline" />
+
+    <com.styleuikit.liquidglass.GlassCard
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/demo_gap"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <com.styleuikit.liquidglass.kit.GlassColorPicker
+            android:id="@+id/color_inline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </com.styleuikit.liquidglass.GlassCard>
+</LinearLayout>

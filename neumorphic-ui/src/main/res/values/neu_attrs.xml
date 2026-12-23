@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Neumorphic tokens; an app's theme can set any of them. -->
+    <attr name="neuColorSurface" format="color" />
+    <attr name="neuColorLightShadow" format="color" />
+    <attr name="neuColorDarkShadow" format="color" />
+    <attr name="neuColorInk" format="color" />
+    <attr name="neuColorMuted" format="color" />
+    <attr name="neuColorAccent" format="color" />
+    <attr name="neuColorDanger" format="color" />
+
+    <attr name="neuShape" format="enum">
+        <!-- Lifted off the surface. -->
+        <enum name="raised" value="0" />
+        <!-- Pressed into the surface. -->
+        <enum name="inset" value="1" />
+        <!-- Level with the surface: a shape only. -->
+        <enum name="flat" value="2" />
+        <!-- Raised with a soft light-to-shade face: rounder. -->
+        <enum name="convex" value="3" />
+        <!-- Raised outside, with a shallow well inside. -->
+        <enum name="combined" value="4" />
+    </attr>
+    <attr name="neuDepth" format="enum">
+        <enum name="small" value="0" />
+        <enum name="medium" value="1" />
+        <enum name="large" value="2" />
+    </attr>
+    <attr name="neuCornerRadius" format="dimension" />
+    <!-- Fill the face with the accent (a coloured neumorphic part). -->
+    <attr name="neuAccent" format="boolean" />
+    <attr name="neuIcon" format="reference" />
+
+    <declare-styleable name="NeumorphicCard">
+        <attr name="neuShape" />
+        <attr name="neuDepth" />
+        <attr name="neuCornerRadius" />
+        <attr name="neuAccent" />
+    </declare-styleable>
+
+    <declare-styleable name="NeumorphicButton">
+        <attr name="neuAccent" />
+        <attr name="neuCornerRadius" />
+    </declare-styleable>
+
+    <declare-styleable name="NeumorphicIconButton">
+        <attr name="neuIcon" />
+        <attr name="neuAccent" />
+        <!-- Stays pushed in, icon in the accent: the current item, or a toggle that is on. -->
+        <attr name="neuPinned" format="boolean" />
+        <attr name="neuSize" format="dimension" />
+        <!-- An ImageView ignores android:enabled, so the button reads it. -->
+        <attr name="android:enabled" />
+    </declare-styleable>
+</resources>

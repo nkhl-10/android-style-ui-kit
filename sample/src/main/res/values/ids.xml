@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Views built in code still need ids, or they lose their scroll position on rotation. -->
+    <item name="mini_feed_scroll" type="id" />
+</resources>

@@ -1,0 +1,9 @@
+# Machine-specific; never commit.
+local.properties
+.gradle/
+build/
+.idea/
+*.iml
+.kotlin/
+.cxx/
+captures/

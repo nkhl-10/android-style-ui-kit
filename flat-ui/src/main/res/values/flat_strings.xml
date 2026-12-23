@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="flat_badge_many">99+</string>
+    <string name="flat_badge_desc">%1$s new</string>
+    <string name="flat_dismiss">Dismiss</string>
+</resources>

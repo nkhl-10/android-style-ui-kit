@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="flat_primary">#2563EB</color>
+    <color name="flat_on_primary">#FFFFFF</color>
+    <!-- 7.9:1 on the dark surface. -->
+    <color name="flat_primary_ink">#93B4FF</color>
+    <color name="flat_background">#0E1117</color>
+    <color name="flat_surface">#1A1F29</color>
+    <color name="flat_surface_variant">#262C38</color>
+    <color name="flat_ink">#F3F4F6</color>
+    <!-- 7.3:1 on the dark surface. -->
+    <color name="flat_muted">#A9B1BF</color>
+    <color name="flat_divider">#2F3644</color>
+    <color name="flat_danger">#F87171</color>
+    <color name="flat_switch_off">#4A5262</color>
+</resources>

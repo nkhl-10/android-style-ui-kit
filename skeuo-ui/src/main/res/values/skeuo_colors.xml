@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The desk under every screen (wood, light and dark bands). Page ink is 5.9:1 or more on it. -->
+    <color name="skeuo_page_light">#80522D</color>
+    <color name="skeuo_page_dark">#55331A</color>
+    <color name="skeuo_page_ink">#FFF4E2</color>
+    <color name="skeuo_page_muted">#EAD7BC</color>
+
+    <!-- Materials (their average colour; the texture varies around it). -->
+    <color name="skeuo_leather">#8A5530</color>
+    <color name="skeuo_paper">#F3E8D0</color>
+    <color name="skeuo_wood">#8E5A2C</color>
+    <color name="skeuo_metal">#C3C8CF</color>
+    <!-- Smoky blue-grey glass: the desk shows through it; its ink is the page ink (5:1 or more on the desk). -->
+    <color name="skeuo_glass">#8C7F93AE</color>
+    <color name="skeuo_plastic">#1B7A35</color>
+
+    <!-- Inks: cream on leather 5.5:1 and wood 5.2:1, brown on paper 11:1, graphite on metal 8.9:1. -->
+    <color name="skeuo_cream">#FFF1DC</color>
+    <color name="skeuo_paper_ink">#3D2B1A</color>
+    <color name="skeuo_metal_ink">#23272E</color>
+    <color name="skeuo_stitch">#F2D7AE</color>
+
+    <color name="skeuo_brass">#D9A441</color>
+    <color name="skeuo_led">#38D45A</color>
+    <color name="skeuo_red">#C62828</color>
+    <color name="skeuo_slot">#2A1A10</color>
+    <color name="skeuo_note">#FFE36E</color>
+    <!-- Highlighted ink on leather (nav, snackbar action): 4.7:1 or more. -->
+    <color name="skeuo_gold_ink">#FFE08A</color>
+    <color name="skeuo_cream_muted">#F2E2C8</color>
+</resources>

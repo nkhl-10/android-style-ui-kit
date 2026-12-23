@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- One surface for everything; the shadows do the rest. -->
+    <color name="neu_surface">#E4E9F1</color>
+    <color name="neu_light_shadow">#F2FFFFFF</color>
+    <color name="neu_dark_shadow">#B8A3B1C6</color>
+    <!-- 10.5:1 and 5.6:1 on the surface. -->
+    <color name="neu_ink">#273248</color>
+    <color name="neu_muted">#505C70</color>
+    <!-- White text on the accent: 4.5:1. -->
+    <color name="neu_accent">#2F6BFF</color>
+    <color name="neu_danger">#C62828</color>
+</resources>

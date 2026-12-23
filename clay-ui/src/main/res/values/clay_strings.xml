@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="clay_badge_many">99+</string>
+    <plurals name="clay_badge_desc">
+        <item quantity="one">%d new</item>
+        <item quantity="other">%d new</item>
+    </plurals>
+    <string name="clay_sheet_handle">Drag down or tap outside to close</string>
+</resources>

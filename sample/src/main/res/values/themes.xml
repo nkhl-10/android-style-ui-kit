@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+      Adoption route 2 from the README: the app keeps its own Material 3 theme, and the library's
+      tokens are merged in by ShowcaseActivity.onApplyThemeResource with force = false - so every
+      lg* attribute set here (lgColorAccent) wins, and the rest come from the library.
+
+      Material 3 rather than MaterialComponents because the lens washes itself in
+      colorSecondaryContainer and draws its label in colorOnSecondaryContainer; MaterialComponents
+      has no such roles, and the lens would fall back to plain colorPrimary.
+    -->
+    <style name="Theme.Showcase" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand</item>
+        <item name="colorOnPrimary">@color/on_brand</item>
+        <item name="colorSecondaryContainer">@color/brand_container</item>
+        <item name="colorOnSecondaryContainer">@color/on_brand_container</item>
+        <item name="lgColorAccent">@color/brand</item>
+        <item name="lgColorOnAccent">@color/on_brand</item>
+
+        <item name="android:windowBackground">@color/backdrop_base</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+
+        <!--
+          Shadow strength for the whole window (platform defaults: ambient 0.039, spot 0.19). At
+          the defaults a glass pane's app:glassElevation shadow is real but lost over a busy
+          photo, so this page asks for a firmer one. The SDK leaves it to the app.
+        -->
+        <item name="android:ambientShadowAlpha">0.1</item>
+        <item name="android:spotShadowAlpha">0.3</item>
+    </style>
+
+    <!-- Screen 1, the style picker: plain Material 3, so no style looks like the default. -->
+    <style name="Theme.Styles" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/home_accent</item>
+        <item name="android:windowBackground">@color/home_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <!-- Text. Colours come from the library tokens, so light and dark need no second copy. -->
+
+    <style name="Showcase" />
+
+    <style name="Showcase.Overline">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0.12</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/brand_ink</item>
+        <item name="android:shadowColor">@color/text_halo</item>
+        <item name="android:shadowRadius">14</item>
+    </style>
+
+    <style name="Showcase.H1">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:lineSpacingMultiplier">1.08</item>
+        <item name="android:textColor">?attr/lgColorOnGlass</item>
+        <item name="android:shadowColor">@color/text_halo</item>
+        <item name="android:shadowRadius">14</item>
+    </style>
+
+    <style name="Showcase.H2" parent="Showcase.H1">
+        <item name="android:textSize">22sp</item>
+        <item name="android:layout_marginTop">4dp</item>
+    </style>
+
+    <style name="Showcase.Body">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineSpacingMultiplier">1.3</item>
+        <item name="android:textColor">@color/ink_secondary</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:shadowColor">@color/text_halo</item>
+        <item name="android:shadowRadius">14</item>
+    </style>
+
+    <!-- A component's name, in the face its code is written in. -->
+    <style name="Showcase.Api">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/block_gap</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">?attr/lgColorOnGlass</item>
+        <item name="android:shadowColor">@color/text_halo</item>
+        <item name="android:shadowRadius">14</item>
+    </style>
+
+    <style name="Showcase.Caption">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingMultiplier">1.25</item>
+        <item name="android:textColor">@color/ink_secondary</item>
+        <item name="android:shadowColor">@color/text_halo</item>
+        <item name="android:shadowRadius">14</item>
+    </style>
+
+    <style name="Showcase.CardTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">?attr/lgColorOnGlass</item>
+    </style>
+
+    <style name="Showcase.Value">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:textColor">?attr/lgColorOnGlass</item>
+    </style>
+
+    <style name="Showcase.Label">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/ink_secondary</item>
+        <item name="android:shadowColor">@color/text_halo</item>
+        <item name="android:shadowRadius">14</item>
+    </style>
+
+    <style name="Showcase.StatusChip">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">32dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:background">@drawable/bg_status_chip</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">?attr/lgColorOnGlass</item>
+    </style>
+
+    <style name="Showcase.StatCard">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+    </style>
+
+    <!-- A round icon button on glass. Ripple on the foreground: a background would sit under
+         the frost and never be seen (see GlassIconButton's own notes). -->
+    <style name="Showcase.GlassIcon">
+        <item name="android:layout_width">@dimen/icon_button</item>
+        <item name="android:layout_height">@dimen/icon_button</item>
+        <item name="android:padding">@dimen/icon_button_padding</item>
+        <item name="android:background">@null</item>
+        <item name="android:foreground">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="tint">?attr/lgColorOnGlass</item>
+    </style>
+
+    <style name="Showcase.Scene">
+        <item name="android:background">@drawable/bg_scene_frame</item>
+    </style>
+
+    <!-- Category strip. Padding is deliberately absent: LensTabs.dress owns it (its notes say
+         why a padding set here would be overwritten by the capsule's InsetDrawable). -->
+    <style name="Showcase.LensTabs">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:requiresFadingEdge">horizontal</item>
+        <item name="android:fadingEdgeLength">24dp</item>
+        <item name="tabGravity">start</item>
+        <item name="tabIndicatorAnimationMode">elastic</item>
+        <item name="tabIndicatorFullWidth">true</item>
+        <item name="tabIndicatorGravity">stretch</item>
+        <item name="tabMode">scrollable</item>
+        <item name="tabPaddingStart">16dp</item>
+        <item name="tabPaddingEnd">16dp</item>
+        <item name="tabRippleColor">@null</item>
+        <item name="tabTextAppearance">@style/Showcase.TabText</item>
+        <item name="tabTextColor">?attr/lgColorOnGlassMuted</item>
+        <item name="tabSelectedTextColor">?attr/colorOnSecondaryContainer</item>
+    </style>
+
+    <style name="Showcase.TabText" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- One destination of the hand-built LensGlassBar. -->
+    <style name="Showcase.MiniTab">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+    </style>
+
+    <style name="Showcase.MiniTabIcon">
+        <item name="android:layout_width">22dp</item>
+        <item name="android:layout_height">22dp</item>
+        <item name="tint">?attr/lgColorOnGlassMuted</item>
+    </style>
+
+    <style name="Showcase.MiniTabLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">3dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">?attr/lgColorOnGlassMuted</item>
+    </style>
+
+    <!-- UI-kit sections -->
+
+    <style name="Showcase.IconCell">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingVertical">8dp</item>
+    </style>
+
+    <style name="Showcase.IconCellLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:gravity">center</item>
+        <item name="lgTextRole">caption</item>
+    </style>
+
+    <style name="Showcase.DividerRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingHorizontal">20dp</item>
+    </style>
+
+    <style name="Showcase.ListRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+
+    <style name="Showcase.StackStep" parent="Showcase.ListRow">
+        <item name="android:background">@drawable/bg_stack_step</item>
+    </style>
+
+    <style name="Showcase.GridTile">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+</resources>

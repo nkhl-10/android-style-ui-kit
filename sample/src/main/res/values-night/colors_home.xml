@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="home_bg">#0F1115</color>
+    <color name="home_surface">#1A1D23</color>
+    <color name="home_stroke">#2B3039</color>
+    <!-- 15:1 and 7.4:1 on home_surface. -->
+    <color name="home_ink">#F2F3F5</color>
+    <color name="home_muted">#AEB4C0</color>
+    <color name="home_accent">#8AB0FF</color>
+    <color name="home_tag_bg">#22304F</color>
+    <color name="home_tag_ink">#C9D8FF</color>
+</resources>

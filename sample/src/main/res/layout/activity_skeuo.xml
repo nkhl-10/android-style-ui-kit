@@ -1,0 +1,673 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Screen 2 for the Skeuomorphism SDK, in the order every style screen uses. The page is a wood desk
+  (set in code); text on it is cream. Skeuo views keep room for their shadow inside their bounds;
+  the skeuo_bleed margins line their faces up with the section text. Rows of repeated parts are
+  built in code (SkeuoShowcaseActivity).
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <com.styleuikit.skeuo.SkeuoToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:uiNavIcon="@drawable/ui_ic_arrow_left"
+            app:uiTitle="@string/style_skeuo" />
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/scroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="24dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="48dp">
+
+                <!-- ===== Example screen ===== -->
+                <TextView
+                    android:id="@+id/sec_example"
+                    style="@style/Screen.SectionTitle"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/sec_example"
+                    android:textColor="@color/skeuo_page_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/sec_example_desc"
+                    android:textColor="@color/skeuo_page_muted" />
+
+                <!-- Wallet header: a stitched leather card. -->
+                <com.styleuikit.skeuo.SkeuoCard
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/skeuo_bleed"
+                    android:paddingHorizontal="18dp"
+                    android:paddingVertical="14dp"
+                    app:skeuoMaterial="leather">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <com.styleuikit.skeuo.SkeuoIconButton
+                            android:id="@+id/wallet_icon"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:importantForAccessibility="no"
+                            app:skeuoIcon="@drawable/ui_ic_wallet"
+                            app:skeuoMaterial="wood"
+                            app:skeuoSize="48dp" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/wallet_title"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/skeuo_wallet"
+                                android:textColor="@color/skeuo_cream"
+                                android:textSize="22sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/skeuo_wallet_sub"
+                                android:textColor="@color/skeuo_cream"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+
+                        <com.styleuikit.skeuo.SkeuoIconButton
+                            android:id="@+id/wallet_settings"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/ex_settings"
+                            app:skeuoIcon="@drawable/ui_ic_settings"
+                            app:skeuoMaterial="metal"
+                            app:skeuoRound="true"
+                            app:skeuoSize="44dp" />
+                    </LinearLayout>
+                </com.styleuikit.skeuo.SkeuoCard>
+
+                <!-- Balance: leather again, with a brass-dome chevron. -->
+                <com.styleuikit.skeuo.SkeuoCard
+                    android:id="@+id/balance"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/skeuo_bleed"
+                    android:layout_marginTop="4dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:paddingHorizontal="22dp"
+                    android:paddingVertical="18dp"
+                    app:skeuoMaterial="leather">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/skeuo_balance"
+                                android:textColor="@color/skeuo_cream"
+                                android:textSize="16sp" />
+
+                            <TextView
+                                android:id="@+id/balance_value"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFeatureSettings="tnum"
+                                android:text="@string/skeuo_balance_value"
+                                android:textColor="@color/skeuo_cream"
+                                android:textSize="34sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <com.styleuikit.skeuo.SkeuoIconButton
+                            android:id="@+id/balance_go"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/ex_open"
+                            app:skeuoIcon="@drawable/ui_ic_chevron_right"
+                            app:skeuoMaterial="leather"
+                            app:skeuoRound="true"
+                            app:skeuoSize="40dp" />
+                    </LinearLayout>
+                </com.styleuikit.skeuo.SkeuoCard>
+
+                <!-- Four quick actions, one per material. Built in code. -->
+                <LinearLayout
+                    android:id="@+id/quick_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/skeuo_bleed"
+                    android:layout_marginTop="4dp"
+                    android:orientation="horizontal" />
+
+                <!-- A paper note pinned to the desk: today's plan. -->
+                <com.styleuikit.skeuo.SkeuoCard
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/skeuo_bleed"
+                    android:layout_marginTop="8dp"
+                    android:paddingStart="20dp"
+                    android:paddingTop="20dp"
+                    android:paddingEnd="20dp"
+                    android:paddingBottom="12dp"
+                    app:skeuoMaterial="paper"
+                    app:skeuoPin="true">
+
+                    <LinearLayout
+                        android:id="@+id/plan"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="24dp"
+                            android:layout_marginBottom="4dp"
+                            android:text="@string/skeuo_plan"
+                            android:textColor="@color/skeuo_paper_ink"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </com.styleuikit.skeuo.SkeuoCard>
+
+                <!-- A wood clock and a sticky note side by side. -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/skeuo_bleed"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.styleuikit.skeuo.SkeuoClock
+                        android:id="@+id/clock"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:skeuoMaterial="wood"
+                        app:skeuoShowSeconds="false"
+                        app:skeuoSize="150dp" />
+
+                    <com.styleuikit.skeuo.SkeuoCard
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="22dp"
+                        android:rotation="3"
+                        app:skeuoColor="@color/skeuo_note"
+                        app:skeuoMaterial="paper">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="casual"
+                            android:gravity="center"
+                            android:text="@string/skeuo_note"
+                            android:textColor="@color/skeuo_paper_ink"
+                            android:textSize="22sp"
+                            android:textStyle="bold" />
+                    </com.styleuikit.skeuo.SkeuoCard>
+                </LinearLayout>
+
+                <!-- ===== Basic ===== -->
+                <TextView
+                    android:id="@+id/sec_basic"
+                    style="@style/Screen.SectionTitle"
+                    android:text="@string/sec_basic"
+                    android:textColor="@color/skeuo_page_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/skeuo_rule"
+                    android:textColor="@color/skeuo_page_muted" />
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_buttons"
+                    android:textColor="@color/skeuo_page_muted" />
+
+                <!-- Six buttons, one per material plus glossy plastic. Built in code. -->
+                <LinearLayout
+                    android:id="@+id/button_grid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/skeuo_bleed"
+                    android:orientation="vertical" />
+
+                <com.styleuikit.skeuo.SkeuoButton
+                    android:id="@+id/btn_disabled"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/skeuo_bleed"
+                    android:enabled="false"
+                    android:text="@string/act_disabled"
+                    app:skeuoMaterial="metal" />
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_icon_buttons"
+                    android:textColor="@color/skeuo_page_muted" />
+
+                <LinearLayout
+                    android:id="@+id/icon_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/skeuo_bleed"
+                    android:orientation="horizontal" />
+
+                <!-- ===== Input ===== -->
+                <TextView
+                    android:id="@+id/sec_input"
+                    style="@style/Screen.SectionTitle"
+                    android:text="@string/sec_input"
+                    android:textColor="@color/skeuo_page_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/skeuo_input_desc"
+                    android:textColor="@color/skeuo_page_muted" />
+
+                <!-- Toggles sit on a leather panel: their cream labels read 5:1 on it. -->
+                <com.styleuikit.skeuo.SkeuoCard
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/skeuo_bleed"
+                    android:paddingHorizontal="18dp"
+                    android:paddingVertical="14dp"
+                    app:skeuoMaterial="leather">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <com.styleuikit.skeuo.SkeuoSwitch
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:checked="true"
+                            android:text="@string/toggle_wifi"
+                            app:skeuoMaterial="leather" />
+
+                        <com.styleuikit.skeuo.SkeuoSwitch
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/toggle_updates"
+                            app:skeuoMaterial="metal" />
+
+                        <com.styleuikit.skeuo.SkeuoSwitch
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:enabled="false"
+                            android:text="@string/act_disabled"
+                            app:skeuoMaterial="wood" />
+
+                        <com.styleuikit.skeuo.SkeuoCheckbox
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:checked="true"
+                            android:text="@string/toggle_terms" />
+
+                        <com.styleuikit.skeuo.SkeuoCheckbox
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/toggle_news" />
+
+                        <com.styleuikit.skeuo.SkeuoRadioButton
+                            android:id="@+id/radio_daily"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:checked="true"
+                            android:text="@string/radio_daily" />
+
+                        <com.styleuikit.skeuo.SkeuoRadioButton
+                            android:id="@+id/radio_weekly"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/radio_weekly" />
+
+                        <com.styleuikit.skeuo.SkeuoRadioButton
+                            android:id="@+id/radio_never"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/radio_never" />
+                    </LinearLayout>
+                </com.styleuikit.skeuo.SkeuoCard>
+
+                <TextView
+                    android:id="@+id/slider_label"
+                    style="@style/Screen.Caption"
+                    android:textColor="@color/skeuo_page_muted" />
+
+                <com.styleuikit.skeuo.SkeuoSlider
+                    android:id="@+id/slider"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/cap_slider"
+                    app:uiValue="40"
+                    app:uiValueFrom="0"
+                    app:uiValueTo="100" />
+
+                <TextView
+                    android:id="@+id/knob_label"
+                    style="@style/Screen.Caption"
+                    android:textColor="@color/skeuo_page_muted" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.styleuikit.skeuo.SkeuoKnob
+                        android:id="@+id/knob"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/cap_knob"
+                        app:skeuoStepSize="1"
+                        app:skeuoValue="21"
+                        app:skeuoValueFrom="16"
+                        app:skeuoValueTo="30" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:lineSpacingMultiplier="1.2"
+                        android:text="@string/skeuo_knob_note"
+                        android:textColor="@color/skeuo_page_muted"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_keypad"
+                    android:textColor="@color/skeuo_page_muted" />
+
+                <!-- The keypad's display: a recessed steel window. -->
+                <com.styleuikit.skeuo.SkeuoCard
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/skeuo_bleed"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="10dp"
+                    app:skeuoInset="true"
+                    app:skeuoMaterial="metal">
+
+                    <TextView
+                        android:id="@+id/pin"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:accessibilityLiveRegion="polite"
+                        android:gravity="center"
+                        android:minHeight="32dp"
+                        android:textColor="@color/skeuo_metal_ink"
+                        android:textSize="22sp" />
+                </com.styleuikit.skeuo.SkeuoCard>
+
+                <com.styleuikit.skeuo.SkeuoKeyboard
+                    android:id="@+id/keypad"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/skeuo_bleed"
+                    android:layout_marginTop="4dp" />
+
+                <!-- ===== Data ===== -->
+                <TextView
+                    android:id="@+id/sec_data"
+                    style="@style/Screen.SectionTitle"
+                    android:text="@string/sec_data"
+                    android:textColor="@color/skeuo_page_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/skeuo_data_desc"
+                    android:textColor="@color/skeuo_page_muted" />
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/row_storage_sub"
+                    android:textColor="@color/skeuo_page_muted" />
+
+                <com.styleuikit.skeuo.SkeuoProgressBar
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/row_storage"
+                    app:uiProgress="60" />
+
+                <TextView
+                    android:id="@+id/battery_label"
+                    style="@style/Screen.Caption"
+                    android:text="@string/skeuo_battery"
+                    android:textColor="@color/skeuo_page_muted" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.styleuikit.skeuo.SkeuoProgressBar
+                        android:id="@+id/battery"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:contentDescription="@string/skeuo_battery"
+                        app:uiProgress="85" />
+
+                    <com.styleuikit.skeuo.SkeuoProgressBar
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="24dp"
+                        android:contentDescription="@string/ex_progress"
+                        app:uiProgress="72"
+                        app:uiShape="ring"
+                        app:uiShowLabel="true" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/skeuo_ledger"
+                    android:textColor="@color/skeuo_page_muted" />
+
+                <!-- A paper ledger: list rows ruled like a notebook. Built in code. -->
+                <com.styleuikit.skeuo.SkeuoCard
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/skeuo_bleed"
+                    android:paddingHorizontal="18dp"
+                    android:paddingVertical="8dp"
+                    app:skeuoMaterial="paper">
+
+                    <LinearLayout
+                        android:id="@+id/ledger"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </com.styleuikit.skeuo.SkeuoCard>
+
+                <!-- ===== Layout ===== -->
+                <TextView
+                    android:id="@+id/sec_layout"
+                    style="@style/Screen.SectionTitle"
+                    android:text="@string/sec_layout"
+                    android:textColor="@color/skeuo_page_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/skeuo_layout_desc"
+                    android:textColor="@color/skeuo_page_muted" />
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_materials"
+                    android:textColor="@color/skeuo_page_muted" />
+
+                <!-- One card per material. Built in code. -->
+                <LinearLayout
+                    android:id="@+id/materials"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/skeuo_bleed"
+                    android:orientation="vertical" />
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_toolbar"
+                    android:textColor="@color/skeuo_page_muted" />
+
+                <com.styleuikit.skeuo.SkeuoToolbar
+                    android:id="@+id/demo_bar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="-24dp"
+                    app:uiTitle="@string/skeuo_wallet" />
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_bottom_nav"
+                    android:textColor="@color/skeuo_page_muted" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/skeuo_nav_note"
+                    android:textColor="@color/skeuo_page_muted" />
+
+                <!-- ===== Feedback ===== -->
+                <TextView
+                    android:id="@+id/sec_feedback"
+                    style="@style/Screen.SectionTitle"
+                    android:text="@string/sec_feedback"
+                    android:textColor="@color/skeuo_page_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/skeuo_feedback_desc"
+                    android:textColor="@color/skeuo_page_muted" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/skeuo_bleed"
+                    android:orientation="horizontal">
+
+                    <com.styleuikit.skeuo.SkeuoButton
+                        android:id="@+id/show_dialog"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/act_show_dialog"
+                        app:skeuoMaterial="paper" />
+
+                    <com.styleuikit.skeuo.SkeuoButton
+                        android:id="@+id/show_snackbar"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/act_show_snackbar"
+                        app:skeuoMaterial="leather" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/Screen.Caption"
+                    android:text="@string/cap_loading"
+                    android:textColor="@color/skeuo_page_muted" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/skeuo_bleed"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.styleuikit.skeuo.SkeuoButton
+                        android:id="@+id/upload"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/act_upload"
+                        app:skeuoMaterial="metal" />
+
+                    <com.styleuikit.skeuo.SkeuoProgressBar
+                        android:id="@+id/upload_progress"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:contentDescription="@string/cap_loading"
+                        app:uiProgress="0" />
+                </LinearLayout>
+
+                <!-- ===== Theme ===== -->
+                <TextView
+                    android:id="@+id/sec_theme"
+                    style="@style/Screen.SectionTitle"
+                    android:text="@string/sec_theme"
+                    android:textColor="@color/skeuo_page_ink" />
+
+                <TextView
+                    style="@style/Screen.SectionDesc"
+                    android:text="@string/skeuo_theme_desc"
+                    android:textColor="@color/skeuo_page_muted" />
+
+                <com.styleuikit.skeuo.SkeuoCard
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/skeuo_bleed"
+                    android:paddingHorizontal="18dp"
+                    android:paddingVertical="10dp"
+                    app:skeuoMaterial="leather">
+
+                    <com.styleuikit.skeuo.SkeuoSwitch
+                        android:id="@+id/dark_switch"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/theme_toggle_label" />
+                </com.styleuikit.skeuo.SkeuoCard>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <com.styleuikit.skeuo.SkeuoNavigationBar
+            android:id="@+id/bottom_nav"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:uiMenu="@menu/screen_nav" />
+    </LinearLayout>
+</FrameLayout>
