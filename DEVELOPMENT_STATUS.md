@@ -4,8 +4,8 @@
 Skeuomorphism) on a shared `ui-core`, plus a two-screen sample app. XML Views, no Compose.
 **Packages**: `com.styleuikit.*`; Maven group `com.styleuikit`; one version for every module
 (`sdkVersion` in `gradle.properties`, currently 0.1.0).
-**Git**: branch `main`, no commits yet (everything staged). No remote yet.
-**Updated**: 2026-12-23
+**Git**: branch `main`; first commit `952007e` (all code), then the developer guide. Remote `origin` is set; the first push to GitHub is still pending.
+**Updated**: 2026-12-23 (checkpoint)
 
 ## State: all five styles done
 
@@ -56,7 +56,24 @@ Skeuomorphism) on a shared `ui-core`, plus a two-screen sample app. XML Views, n
   a GitHub release with the AARs and the sample APK.
 - Checked locally by running the same commands: build, lint, publish tasks present only on
   Actions, versioned publish (9.9.9) to a scratch Maven folder, release-file step. Not yet run on
-  GitHub (no remote).
+  GitHub yet (first push pending).
+
+## Current work (checkpoint 2026-12-23)
+
+- Objective: publish the repository on GitHub with working CI/CD and a developer guide.
+- Done: package rename to `com.styleuikit`, neutral docs, CI/CD workflow, fresh repository with
+  one clean commit, `DEVELOPMENT.md` (build, component rules C-1..C-12, how to add a component or
+  a style, screenshots, releases, pull requests).
+- Files changed in this step: `DEVELOPMENT.md` (new), `README.md` (link), `DEVELOPMENT_STATUS.md`.
+- Blocker: the push needs the owner's GitHub login (repository must exist under the exact name and
+  the login needs `repo` + `workflow` scopes).
+
+### Next steps, in order
+
+1. Push `main` to GitHub; confirm the **Android CI/CD** run on the Actions tab is green.
+2. If CI fails, fix from the failing step's log, push again.
+3. Tag `v0.1.0` and push the tag to test the release job (GitHub Packages + release assets).
+4. Review the 50 sample lint warnings; add unit tests for `ui-core` maths (`Ink` contrast).
 
 ## Known limits / next
 

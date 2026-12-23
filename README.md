@@ -67,7 +67,7 @@ built from the same sections: Example, Basic, Input, Data, Layout, Feedback, The
 ./gradlew :sample:installDebug
 ```
 
-Build: AGP 9.3.2, Gradle 9.5.0, JDK 21.
+Build: AGP 9.3.2, Gradle 9.5.0, JDK 21. To change or extend the kit, read [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Layout
 
@@ -77,4 +77,5 @@ Build: AGP 9.3.2, Gradle 9.5.0, JDK 21.
 | `liquid-glass-ui/`, `flat-ui/`, `neumorphic-ui/`, `clay-ui/`, `skeuo-ui/` | The five style SDKs |
 | `sample/` | Style picker + one showcase per style |
 | `docs/screenshots/` | README images |
+| `DEVELOPMENT.md` | Developer guide: build, component rules, adding a component or style, releases |
 | `DEVELOPMENT_STATUS.md` | Progress notes |
